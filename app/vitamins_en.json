@@ -1,0 +1,2157 @@
+[
+  {
+    "id": 1,
+    "name": "Vitamin A",
+    "alt": "Retinol / β-carotene",
+    "category": "vitamin",
+    "dose": "700–900 mcg RAE/day",
+    "upper_limit": "3000 mcg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "fat-soluble"
+    ],
+    "indications": [
+      "Vision (NIH ODS)",
+      "Immunity (NIH ODS)",
+      "Skin and mucous membranes (EFSA 2019)",
+      "Growth and development (WHO NRV)"
+    ],
+    "contraindications": [
+      "Pregnancy (megadoses)",
+      "Liver disease",
+      "Hypervitaminosis A"
+    ],
+    "compatible_with": [
+      "Vitamin E",
+      "Zinc",
+      "Vitamin D"
+    ],
+    "incompatible_with": [
+      "Isotretinoin",
+      "Megadoses of Vitamin E"
+    ],
+    "note": "Fat-soluble, accumulates in the liver. β-carotene from food is safer regarding overdose risk.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2019"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Vitamin D3",
+    "alt": "Cholecalciferol",
+    "category": "vitamin",
+    "dose": "600–800 IU/day; therapeutic 1000–4000 IU",
+    "upper_limit": "4000 IU/day",
+    "time": "Morning with food",
+    "time_tags": [
+      "with food",
+      "morning",
+      "fat-soluble"
+    ],
+    "indications": [
+      "Bones and teeth (EFSA 2016)",
+      "Immunity (NIH ODS)",
+      "Depression (NIH ODS)",
+      "Muscle function (EFSA 2016)",
+      "Autoimmunity (NIH ODS)"
+    ],
+    "contraindications": [
+      "Hypercalcemia",
+      "Sarcoidosis",
+      "Granulomatous diseases"
+    ],
+    "compatible_with": [
+      "Calcium",
+      "Magnesium",
+      "Vitamin K2",
+      "Zinc"
+    ],
+    "incompatible_with": [
+      "Thiazide diuretics (↑Ca)",
+      "Digitalis"
+    ],
+    "note": "Take in the morning with fatty food. K2 directs calcium to bones. Monitor 25(OH)D blood levels.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2016"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Vitamin E",
+    "alt": "Tocopherol (mixed)",
+    "category": "vitamin",
+    "dose": "15 mg/day (α-TE)",
+    "upper_limit": "1000 mg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "fat-soluble"
+    ],
+    "indications": [
+      "Antioxidant (NIH ODS)",
+      "Cardiovascular system (NIH ODS)",
+      "Skin (EFSA 2015)",
+      "Immunity (NIH ODS)"
+    ],
+    "contraindications": [
+      "Warfarin therapy",
+      "Before surgery"
+    ],
+    "compatible_with": [
+      "Vitamin C",
+      "Selenium",
+      "Vitamin A"
+    ],
+    "incompatible_with": [
+      "Warfarin (potentiates)",
+      "Iron (simultaneous use)"
+    ],
+    "note": "Mixed tocopherols are more effective than pure alpha-tocopherol alone. Discontinue 2 weeks before surgery.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2015"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Vitamin K2",
+    "alt": "Menaquinone (MK-7)",
+    "category": "vitamin",
+    "dose": "90–120 mcg/day",
+    "upper_limit": "not established",
+    "time": "With food (evening)",
+    "time_tags": [
+      "with food",
+      "evening",
+      "fat-soluble"
+    ],
+    "indications": [
+      "Prevention of vascular calcification (EFSA 2017)",
+      "Osteoporosis (NIH ODS)",
+      "Blood coagulation (EFSA 2017)",
+      "Cardioprotection (NIH ODS)"
+    ],
+    "contraindications": [
+      "Warfarin (antagonism!)",
+      "Hypocoagulation"
+    ],
+    "compatible_with": [
+      "Vitamin D3",
+      "Calcium",
+      "Magnesium"
+    ],
+    "incompatible_with": [
+      "Warfarin",
+      "High-dose Aspirin"
+    ],
+    "note": "MK-7 is the preferred form with a long half-life. When taking warfarin — only with doctor's approval.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2017"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Vitamin C",
+    "alt": "Ascorbic acid",
+    "category": "vitamin",
+    "dose": "75–90 mg/day; up to 1000 mg under stress",
+    "upper_limit": "2000 mg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "morning",
+      "water-soluble"
+    ],
+    "indications": [
+      "Immunity (NIH ODS)",
+      "Antioxidant (EFSA 2013)",
+      "Collagen synthesis (EFSA 2013)",
+      "Iron absorption (NIH ODS)",
+      "Common cold (NIH ODS)"
+    ],
+    "contraindications": [
+      "Kidney stones (oxalates)",
+      "Hemochromatosis",
+      "CKD"
+    ],
+    "compatible_with": [
+      "Iron (↑absorption 2–3×)",
+      "Vitamin E",
+      "Zinc"
+    ],
+    "incompatible_with": [
+      "Copper (megadoses reduce)",
+      "B12 in megadoses"
+    ],
+    "note": "Calcium ascorbate is gentler on the GI tract. Split high doses into 2 daily intakes.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2013"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Vitamin B1",
+    "alt": "Thiamine / Benfotiamine",
+    "category": "vitamin",
+    "dose": "1.1–1.2 mg/day",
+    "upper_limit": "not established",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "morning",
+      "water-soluble"
+    ],
+    "indications": [
+      "Energy metabolism (EFSA 2014)",
+      "Nervous system (NIH ODS)",
+      "Diabetic neuropathy (NIH ODS)",
+      "Alcohol rehabilitation (NIH ODS)"
+    ],
+    "contraindications": [
+      "Thiamine allergy (rare)"
+    ],
+    "compatible_with": [
+      "B-complex",
+      "Magnesium",
+      "Vitamin C"
+    ],
+    "incompatible_with": [
+      "Antacids (↓absorption)",
+      "Alcohol (destroys thiamine)"
+    ],
+    "note": "Benfotiamine is a fat-soluble form that better penetrates nerve tissue for diabetic neuropathy.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Vitamin B2",
+    "alt": "Riboflavin",
+    "category": "vitamin",
+    "dose": "1.1–1.3 mg/day; migraine: 400 mg",
+    "upper_limit": "not established",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "water-soluble"
+    ],
+    "indications": [
+      "Energy metabolism (EFSA 2017)",
+      "Migraine prevention (NIH ODS)",
+      "Vision (NIH ODS)",
+      "Skin (EFSA 2017)"
+    ],
+    "contraindications": [
+      "No strict contraindications"
+    ],
+    "compatible_with": [
+      "B-complex",
+      "Zinc",
+      "Iron"
+    ],
+    "incompatible_with": [
+      "Tetracyclines (↓efficacy)"
+    ],
+    "note": "Bright yellow urine is normal. Light-sensitive — store in a dark container.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2017"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Vitamin B3",
+    "alt": "Niacin / Nicotinamide",
+    "category": "vitamin",
+    "dose": "14–16 mg NE/day; dyslipidemia: 500–2000 mg",
+    "upper_limit": "35 mg/day (flush form)",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "water-soluble"
+    ],
+    "indications": [
+      "Lipid profile (HDL↑, TG↓) (NIH ODS)",
+      "Energy metabolism (EFSA 2014)",
+      "Pellagra (NIH ODS)",
+      "Cognitive function (NIH ODS)"
+    ],
+    "contraindications": [
+      "Peptic ulcer",
+      "Liver disease",
+      "Gout",
+      "Diabetes (high doses)"
+    ],
+    "compatible_with": [
+      "B-complex",
+      "Chromium",
+      "Resveratrol"
+    ],
+    "incompatible_with": [
+      "Statins (↑myopathy risk)"
+    ],
+    "note": "Nicotinamide does not cause flushing. Flush niacin for lipids should only be used under medical supervision.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2014"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Vitamin B5",
+    "alt": "Pantothenic acid",
+    "category": "vitamin",
+    "dose": "5 mg/day",
+    "upper_limit": "not established",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "water-soluble"
+    ],
+    "indications": [
+      "Adrenal function / anti-stress (NIH ODS)",
+      "Energy metabolism (EFSA 2014)",
+      "CoA synthesis (EFSA 2014)",
+      "Acne / skin (NIH ODS)"
+    ],
+    "contraindications": [
+      "No strict contraindications"
+    ],
+    "compatible_with": [
+      "B-complex",
+      "Vitamin C",
+      "Biotin"
+    ],
+    "incompatible_with": [
+      "Antibiotics (↓gut flora synthesis)"
+    ],
+    "note": "Pantethine is the active form. Panthenol is widely used topically.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2014"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Vitamin B6",
+    "alt": "Pyridoxine / P-5-P",
+    "category": "vitamin",
+    "dose": "1.3–1.7 mg/day",
+    "upper_limit": "100 mg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "morning",
+      "water-soluble"
+    ],
+    "indications": [
+      "PMS (NIH ODS)",
+      "Morning sickness in pregnancy (NIH ODS)",
+      "Nervous system (EFSA 2016)",
+      "Anemia (NIH ODS)",
+      "Homocysteine (NIH ODS)"
+    ],
+    "contraindications": [
+      "Neuropathy with megadoses (>100 mg/day)",
+      "Levodopa"
+    ],
+    "compatible_with": [
+      "Magnesium",
+      "B12",
+      "Folate",
+      "Zinc"
+    ],
+    "incompatible_with": [
+      "Isoniazid (depletes B6)",
+      "Oral contraceptives (lower levels)"
+    ],
+    "note": "P-5-P (pyridoxal-5-phosphate) is the active coenzyme form, preferred with impaired liver metabolism.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2016"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Vitamin B7",
+    "alt": "Biotin",
+    "category": "vitamin",
+    "dose": "30–35 mcg/day",
+    "upper_limit": "not established",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "morning",
+      "water-soluble"
+    ],
+    "indications": [
+      "Hair and nails (NIH ODS)",
+      "Energy metabolism (EFSA 2014)",
+      "Gluconeogenesis (NIH ODS)",
+      "Pregnancy (NIH ODS)"
+    ],
+    "contraindications": [
+      "Falsifies lab tests (TSH, troponin) — stop 3 days before testing!"
+    ],
+    "compatible_with": [
+      "B-complex",
+      "Zinc",
+      "Iron"
+    ],
+    "incompatible_with": [
+      "Raw egg white (avidin blocks biotin)",
+      "Antibiotics"
+    ],
+    "note": "Megadoses 5–10 mg are marketed for hair, but the main risk is false thyroid lab results.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2014"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Vitamin B9",
+    "alt": "Folic acid / 5-MTHF (Methylfolate)",
+    "category": "vitamin",
+    "dose": "400 mcg/day; pregnant women: 600 mcg",
+    "upper_limit": "1000 mcg/day (synthetic)",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "morning",
+      "water-soluble"
+    ],
+    "indications": [
+      "Pregnancy — NTD prevention (NIH ODS)",
+      "Homocysteine reduction (EFSA 2014)",
+      "Megaloblastic anemia (NIH ODS)",
+      "Depression (NIH ODS)"
+    ],
+    "contraindications": [
+      "Masks B12 deficiency",
+      "MTHFR mutation → use methylfolate",
+      "Active cancer (caution)"
+    ],
+    "compatible_with": [
+      "B12",
+      "B6",
+      "5-MTHF (methylfolate)"
+    ],
+    "incompatible_with": [
+      "Methotrexate (antagonist)",
+      "Antiepileptics",
+      "Sulfonamides"
+    ],
+    "note": "With MTHFR polymorphism, synthetic folic acid is poorly utilized — L-methylfolate (5-MTHF) is preferred.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2014"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Vitamin B12",
+    "alt": "Cobalamin / Methylcobalamin",
+    "category": "vitamin",
+    "dose": "2.4 mcg/day; therapeutic 500–1000 mcg",
+    "upper_limit": "not established",
+    "time": "On empty stomach",
+    "time_tags": [
+      "on empty stomach",
+      "morning",
+      "water-soluble"
+    ],
+    "indications": [
+      "Nervous system (EFSA 2015)",
+      "Megaloblastic anemia (NIH ODS)",
+      "Homocysteine (NIH ODS)",
+      "Vegans (NIH ODS)",
+      "Elderly (NIH ODS)"
+    ],
+    "contraindications": [
+      "Cobalamin allergy (rare)"
+    ],
+    "compatible_with": [
+      "Folate",
+      "B6",
+      "Iron"
+    ],
+    "incompatible_with": [
+      "PPIs / antacids (↓absorption)",
+      "Metformin (depletes B12)",
+      "Chloramphenicol"
+    ],
+    "note": "Methylcobalamin is the active form. With malabsorption — sublingual or intramuscular route.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2015"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Inositol (B8)",
+    "alt": "Myo-inositol / D-chiro-inositol",
+    "category": "vitamin",
+    "dose": "2–4 g/day (PCOS: up to 4 g)",
+    "upper_limit": "not established",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "water-soluble"
+    ],
+    "indications": [
+      "PCOS (NIH ODS)",
+      "Insulin resistance (NIH ODS)",
+      "Anxiety (NIH ODS)",
+      "OCD (NIH ODS)",
+      "Fertility (NIH ODS)"
+    ],
+    "contraindications": [
+      "Bipolar disorder (caution)"
+    ],
+    "compatible_with": [
+      "Magnesium",
+      "Folate",
+      "Omega-3",
+      "Chromium"
+    ],
+    "incompatible_with": [
+      "Lithium (may reduce effect)"
+    ],
+    "note": "Myo:D-chiro ratio = 40:1 is optimal for PCOS. Powder form offers best bioavailability.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Calcium",
+    "alt": "Citrate / Carbonate",
+    "category": "mineral",
+    "dose": "1000–1200 mg/day (food + supplements combined)",
+    "upper_limit": "2500 mg/day",
+    "time": "With food (evening)",
+    "time_tags": [
+      "with food",
+      "evening"
+    ],
+    "indications": [
+      "Bones and teeth (EFSA 2015)",
+      "Osteoporosis (NIH ODS)",
+      "Muscle cramps (NIH ODS)",
+      "Blood pressure (NIH ODS)",
+      "Pregnancy (NIH ODS)"
+    ],
+    "contraindications": [
+      "Hypercalcemia",
+      "Kidney stones",
+      "Arrhythmias"
+    ],
+    "compatible_with": [
+      "Vitamin D3",
+      "K2",
+      "Magnesium",
+      "Boron"
+    ],
+    "incompatible_with": [
+      "Iron (space 2h apart)",
+      "Zinc",
+      "Tetracyclines",
+      "Bisphosphonates (space 2h apart)"
+    ],
+    "note": "Calcium citrate is better with low stomach acidity. No more than 500–600 mg per dose.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2015"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Magnesium",
+    "alt": "Glycinate / Malate / Threonate / Taurate",
+    "category": "mineral",
+    "dose": "310–420 mg/day",
+    "upper_limit": "350 mg/day (from supplements)",
+    "time": "Evening",
+    "time_tags": [
+      "evening",
+      "with food"
+    ],
+    "indications": [
+      "Sleep (NIH ODS)",
+      "Anxiety (NIH ODS)",
+      "Migraine (NIH ODS)",
+      "Muscle cramps (EFSA 2015)",
+      "Heart rhythm (NIH ODS)",
+      "Insulin resistance (NIH ODS)"
+    ],
+    "contraindications": [
+      "Severe CKD",
+      "Bradycardia",
+      "Myasthenia gravis"
+    ],
+    "compatible_with": [
+      "Vitamin D3",
+      "B6",
+      "Calcium",
+      "K2",
+      "Taurine"
+    ],
+    "incompatible_with": [
+      "Antibiotics (space 2h apart)",
+      "Bisphosphonates"
+    ],
+    "note": "Glycinate — sleep/nerves; malate — energy; threonate — brain (crosses BBB); oxide — laxative effect.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2015"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Zinc",
+    "alt": "Picolinate / Bisglycinate",
+    "category": "mineral",
+    "dose": "8–11 mg/day; therapeutic 15–30 mg",
+    "upper_limit": "40 mg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Immunity (NIH ODS)",
+      "Acne / skin (NIH ODS)",
+      "Wound healing (EFSA 2014)",
+      "Testosterone (NIH ODS)",
+      "Reproductive health (NIH ODS)"
+    ],
+    "contraindications": [
+      "Long-term use >40 mg → copper deficiency"
+    ],
+    "compatible_with": [
+      "Vitamin C",
+      "Copper (10:1 ratio)",
+      "B6"
+    ],
+    "incompatible_with": [
+      "Iron (competition)",
+      "Calcium",
+      "Tetracyclines / fluoroquinolones (space 2h apart)"
+    ],
+    "note": "Picolinate has the best absorption. Take with food to reduce nausea. Add 1 mg copper per 10 mg zinc.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2014"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Iron",
+    "alt": "Bisglycinate / Ferrous fumarate",
+    "category": "mineral",
+    "dose": "8–18 mg/day; therapeutic: 100–200 mg",
+    "upper_limit": "45 mg/day",
+    "time": "On empty stomach",
+    "time_tags": [
+      "on empty stomach",
+      "morning"
+    ],
+    "indications": [
+      "Iron deficiency anemia (NIH ODS)",
+      "Fatigue (EFSA 2015)",
+      "Cognitive function (NIH ODS)",
+      "Pregnancy (NIH ODS)",
+      "Athletes (NIH ODS)"
+    ],
+    "contraindications": [
+      "Hemochromatosis",
+      "Thalassemia",
+      "Acute infections"
+    ],
+    "compatible_with": [
+      "Vitamin C (↑absorption 2–3×)",
+      "B12",
+      "Folate"
+    ],
+    "incompatible_with": [
+      "Calcium (space 2h apart)",
+      "Tea/coffee (tannins)",
+      "Antacids",
+      "Tetracyclines"
+    ],
+    "note": "Bisglycinate causes less constipation and nausea. Monitor ferritin, not just hemoglobin.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2015"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Copper",
+    "alt": "Gluconate / Bisglycinate",
+    "category": "mineral",
+    "dose": "0.9 mg/day",
+    "upper_limit": "10 mg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Connective tissue (EFSA 2015)",
+      "Immunity (NIH ODS)",
+      "Nervous system (NIH ODS)",
+      "Antioxidant — SOD (EFSA 2015)",
+      "Hematopoiesis (NIH ODS)"
+    ],
+    "contraindications": [
+      "Wilson's disease",
+      "Liver cirrhosis"
+    ],
+    "compatible_with": [
+      "Zinc (balance)",
+      "Vitamin C",
+      "Iron"
+    ],
+    "incompatible_with": [
+      "High-dose zinc (displaces copper)",
+      "Megadoses of Vitamin C"
+    ],
+    "note": "1 mg copper per 10–15 mg zinc to maintain balance. Copper deficiency from excess zinc is a real risk.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2015"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Selenium",
+    "alt": "Selenomethionine / Selenate",
+    "category": "mineral",
+    "dose": "55–70 mcg/day",
+    "upper_limit": "400 mcg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "morning"
+    ],
+    "indications": [
+      "Thyroid gland (EFSA 2014)",
+      "Hashimoto's thyroiditis — ↓antibodies (NIH ODS)",
+      "Antioxidant (EFSA 2014)",
+      "Immunity (NIH ODS)",
+      "Male fertility (NIH ODS)"
+    ],
+    "contraindications": [
+      "Selenosis from overdose",
+      "Oncology (caution)"
+    ],
+    "compatible_with": [
+      "Vitamin E",
+      "Zinc",
+      "Iodine",
+      "Vitamin C"
+    ],
+    "incompatible_with": [
+      "Megadoses of Vitamin C (↓absorption)"
+    ],
+    "note": "Selenomethionine has the best absorption. 2 Brazil nuts ≈ 200 mcg — daily intake creates overdose risk.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2014"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Iodine",
+    "alt": "Potassium iodide",
+    "category": "mineral",
+    "dose": "150 mcg/day; pregnant women: 220–250 mcg",
+    "upper_limit": "1100 mcg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Thyroid hormone synthesis (EFSA 2014)",
+      "Mental development (NIH ODS)",
+      "Pregnancy (NIH ODS)"
+    ],
+    "contraindications": [
+      "Hashimoto's — CAUTION (may worsen AIT)",
+      "Hyperthyroidism",
+      "Graves' disease"
+    ],
+    "compatible_with": [
+      "Selenium",
+      "Tyrosine",
+      "Iron"
+    ],
+    "incompatible_with": [
+      "Thyreostatics",
+      "Lithium",
+      "Amiodarone"
+    ],
+    "note": "In Hashimoto's — only under control of TSH, anti-TPO and anti-TG. Excess iodine can aggravate AIT.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO NRV",
+      "NIH ODS",
+      "EFSA 2014"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Chromium",
+    "alt": "Picolinate / Nicotinate",
+    "category": "mineral",
+    "dose": "25–35 mcg/day; therapeutic 200–1000 mcg",
+    "upper_limit": "not strictly established",
+    "time": "With food (morning)",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Insulin resistance (NIH ODS)",
+      "Type 2 diabetes (NIH ODS)",
+      "Carbohydrate cravings (NIH ODS)",
+      "Weight normalization (NIH ODS)"
+    ],
+    "contraindications": [
+      "CKD",
+      "Psychotic disorders (caution)"
+    ],
+    "compatible_with": [
+      "Inositol",
+      "Magnesium",
+      "B3",
+      "Zinc"
+    ],
+    "incompatible_with": [
+      "Antacids / PPIs (↓absorption)"
+    ],
+    "note": "Chromium picolinate has the strongest evidence base. Take with the first meal of the day.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2014"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Manganese",
+    "alt": "Mn chelate / Mn ascorbate",
+    "category": "mineral",
+    "dose": "1.8–2.3 mg/day",
+    "upper_limit": "11 mg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Bones and cartilage (EFSA 2013)",
+      "Antioxidant — mitochondrial SOD (NIH ODS)",
+      "Carbohydrate metabolism (EFSA 2013)",
+      "Blood clotting (NIH ODS)"
+    ],
+    "contraindications": [
+      "Neurotoxicity with chronic excess",
+      "Liver disease"
+    ],
+    "compatible_with": [
+      "Calcium",
+      "Magnesium",
+      "Vitamin K"
+    ],
+    "incompatible_with": [
+      "Iron (transport competition)",
+      "High calcium intake"
+    ],
+    "note": "Usually sufficient from food. Supplement only with lab-confirmed deficiency.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2013"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Phosphorus",
+    "alt": "Phosphates (P)",
+    "category": "mineral",
+    "dose": "700 mg/day (adults)",
+    "upper_limit": "4000 mg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Bone and dental health (NIH ODS)",
+      "Energy metabolism — ATP (EFSA 2015)",
+      "Nucleic acid synthesis — DNA/RNA (NIH ODS)",
+      "Acid-base balance (EFSA 2015)",
+      "Cell membrane function (NIH ODS)"
+    ],
+    "contraindications": [
+      "CKD (phosphorus retention)",
+      "Hyperphosphatemia",
+      "Hypocalcemia"
+    ],
+    "compatible_with": [
+      "Calcium (Ca:P ratio = 1:1–2:1)",
+      "Vitamin D3",
+      "Magnesium"
+    ],
+    "incompatible_with": [
+      "Antacids (Al/Mg — bind phosphorus)",
+      "Excess calcium (↓P absorption)"
+    ],
+    "note": "Deficiency is rare — phosphorus is found in virtually all foods. Excess in CKD is dangerous as it accelerates vascular calcification.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2015"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Potassium",
+    "alt": "Potassium chloride / gluconate (K)",
+    "category": "mineral",
+    "dose": "2600–3400 mg/day (adequate intake)",
+    "upper_limit": "not established for dietary potassium; supplements — use with caution",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Heart rhythm and cardiac function (NIH ODS)",
+      "Blood pressure reduction (EFSA 2016)",
+      "Muscle function and cramps (NIH ODS)",
+      "Nerve conduction (EFSA 2016)",
+      "Acid-base balance (NIH ODS)"
+    ],
+    "contraindications": [
+      "Hyperkalemia (dangerous for the heart!)",
+      "CKD",
+      "Potassium-sparing diuretics",
+      "ACE inhibitors / ARBs (↑K)"
+    ],
+    "compatible_with": [
+      "Magnesium (shared role in muscles)",
+      "Sodium (balance)",
+      "Vitamin B6"
+    ],
+    "incompatible_with": [
+      "Potassium-sparing diuretics (spironolactone, amiloride)",
+      "ACE inhibitors (captopril, etc.)",
+      "NSAIDs (↓K excretion)"
+    ],
+    "note": "Best source is food (bananas, avocado, potatoes, legumes). Potassium supplements >99 mg should only be taken under medical supervision with electrolyte monitoring.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2016"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Sodium",
+    "alt": "Sodium chloride (NaCl)",
+    "category": "mineral",
+    "dose": "1500 mg/day (adequate); limit <2300 mg/day",
+    "upper_limit": "2300 mg/day (WHO: <2000 mg)",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Fluid and electrolyte balance (NIH ODS)",
+      "Neuromuscular transmission (EFSA 2019)",
+      "Rehydration during physical exertion (NIH ODS)",
+      "Blood osmotic pressure (EFSA 2019)"
+    ],
+    "contraindications": [
+      "Arterial hypertension (restrict)",
+      "Heart failure",
+      "Edema",
+      "CKD",
+      "Liver cirrhosis"
+    ],
+    "compatible_with": [
+      "Potassium (counterbalance — DASH diet)",
+      "Water (adequate hydration)"
+    ],
+    "incompatible_with": [
+      "Excess sodium with hypertension (↑BP)",
+      "Corticosteroids (sodium and water retention)"
+    ],
+    "note": "Most people already consume too much sodium from processed foods. Sodium supplements are needed only for athletes during prolonged exertion with heavy sweating.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2019",
+      "WHO"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Sulfur",
+    "alt": "Sulfur / MSM (Methylsulfonylmethane)",
+    "category": "mineral",
+    "dose": "800–1000 mg/day (MSM: 1500–6000 mg in studies)",
+    "upper_limit": "not officially established",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Collagen and keratin synthesis — hair, nails, skin (NIH ODS)",
+      "Joints and cartilage — MSM (NIH ODS)",
+      "Detoxification — glutathione synthesis (NIH ODS)",
+      "Anti-inflammatory effect — MSM (NIH ODS)",
+      "Amino acid synthesis: cysteine, methionine, taurine (EFSA)"
+    ],
+    "contraindications": [
+      "Allergy to sulfur-containing compounds (rare)",
+      "Pregnancy (high-dose MSM — insufficient data)"
+    ],
+    "compatible_with": [
+      "Vitamin C (↑collagen synthesis)",
+      "NAC",
+      "Glutathione",
+      "Biotin"
+    ],
+    "incompatible_with": [
+      "Anticoagulants (MSM may potentiate — caution)",
+      "Iron supplements (space apart)"
+    ],
+    "note": "MSM is the most studied sulfur form for joints and inflammation. Natural sources: eggs, meat, onions, garlic, broccoli. No official RDA — needs are covered by dietary protein.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Chloride",
+    "alt": "Chloride (Cl⁻)",
+    "category": "mineral",
+    "dose": "2300 mg/day (adequate intake)",
+    "upper_limit": "3600 mg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Acid-base balance (EFSA 2019)",
+      "Gastric hydrochloric acid production (NIH ODS)",
+      "Fluid and electrolyte balance (EFSA 2019)",
+      "Osmotic pressure (NIH ODS)"
+    ],
+    "contraindications": [
+      "Hyperchloremia",
+      "Metabolic acidosis",
+      "CKD"
+    ],
+    "compatible_with": [
+      "Sodium (consumed together as NaCl)",
+      "Potassium (electrolyte balance)"
+    ],
+    "incompatible_with": [
+      "Excess NaCl with hypertension and edema"
+    ],
+    "note": "Deficiency is extremely rare — chloride is consumed with table salt. Standalone chloride supplements are practically not used. Important for normal digestion through HCl synthesis in the stomach.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2019"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Fluoride",
+    "alt": "Fluoride (F⁻)",
+    "category": "mineral",
+    "dose": "3–4 mg/day (adults)",
+    "upper_limit": "10 mg/day",
+    "time": "With food",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Dental caries prevention (EFSA 2013)",
+      "Tooth enamel mineralization (NIH ODS)",
+      "Bone strength (NIH ODS)",
+      "Osteoporosis prevention (moderate doses) (NIH ODS)"
+    ],
+    "contraindications": [
+      "Fluorosis (excess fluoride → dental spots and brittle bones)",
+      "Children under 6 — do not swallow fluoride toothpaste",
+      "Kidney failure (accumulation)"
+    ],
+    "compatible_with": [
+      "Calcium (joint bone mineralization)",
+      "Vitamin D3"
+    ],
+    "incompatible_with": [
+      "Calcium supplements (↓fluoride absorption — space apart)",
+      "Aluminum antacids",
+      "Milk (↓bioavailability)"
+    ],
+    "note": "Main sources are fluoridated water and toothpaste. Systemic fluoride supplements are indicated only with confirmed deficiency or by dentist prescription. Therapeutic window is narrow — overdose is a real risk.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2013"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Omega-3",
+    "alt": "EPA / DHA — fish oil",
+    "category": "fatty_acid",
+    "dose": "250–500 mg EPA+DHA/day; cardio: 1–4 g",
+    "upper_limit": "3 g/day (FDA, from supplements)",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "evening",
+      "fat-soluble"
+    ],
+    "indications": [
+      "Cardiovascular system (NIH ODS)",
+      "Inflammation (EFSA 2012)",
+      "Brain and cognition (NIH ODS)",
+      "Depression (NIH ODS)",
+      "Triglycerides (NIH ODS)",
+      "Pregnancy — DHA (EFSA 2012)"
+    ],
+    "contraindications": [
+      "Anticoagulants (potentiation)",
+      "Surgery — stop 1 week before",
+      "Fish allergy"
+    ],
+    "compatible_with": [
+      "Vitamin E (lipid protection)",
+      "Vitamin D3",
+      "CoQ10",
+      "Curcumin"
+    ],
+    "incompatible_with": [
+      "Warfarin (↑effect)",
+      "Ginkgo biloba (↑bleeding)",
+      "High-dose Aspirin"
+    ],
+    "note": "TG form has ~70% better absorption than ethyl esters. Refrigerate; check for rancidity.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "WHO",
+      "NIH ODS",
+      "EFSA 2012",
+      "FDA"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Omega-6 / GLA",
+    "alt": "Evening primrose / Borage oil",
+    "category": "fatty_acid",
+    "dose": "500–3000 mg GLA/day (by indication)",
+    "upper_limit": "not established",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "fat-soluble"
+    ],
+    "indications": [
+      "PMS and mastodynia (NIH ODS)",
+      "Atopic eczema (NIH ODS)",
+      "Diabetic neuropathy (NIH ODS)",
+      "Rheumatoid arthritis (NIH ODS)"
+    ],
+    "contraindications": [
+      "Epilepsy (lowers threshold, caution)",
+      "Anticoagulants"
+    ],
+    "compatible_with": [
+      "Vitamin E",
+      "Zinc",
+      "B6"
+    ],
+    "incompatible_with": [
+      "Excess Ω6 without Ω3 → pro-inflammatory imbalance"
+    ],
+    "note": "Western diet already contains excess Ω6. Add GLA only for specific clinical indications.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Coenzyme Q10",
+    "alt": "Ubiquinol (reduced) / Ubiquinone",
+    "category": "supplement",
+    "dose": "100–200 mg/day; with statins: 200–300 mg",
+    "upper_limit": "not established",
+    "time": "With food (morning)",
+    "time_tags": [
+      "with food",
+      "morning",
+      "fat-soluble"
+    ],
+    "indications": [
+      "Heart failure (NIH ODS)",
+      "Statin-induced myopathy (NIH ODS)",
+      "Fatigue (NIH ODS)",
+      "Male fertility (NIH ODS)",
+      "Migraine (NIH ODS)"
+    ],
+    "contraindications": [
+      "Warfarin (monitor INR)",
+      "Insulin (monitor glucose)"
+    ],
+    "compatible_with": [
+      "Omega-3",
+      "Vitamin E",
+      "Piperine (↑bioavailability)",
+      "Magnesium"
+    ],
+    "incompatible_with": [
+      "Warfarin (may ↓INR)",
+      "Some chemotherapy agents"
+    ],
+    "note": "Ubiquinol (QH) is significantly better absorbed in people over 40. Always take with fatty food.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Melatonin",
+    "alt": "N-acetyl-5-methoxytryptamine",
+    "category": "supplement",
+    "dose": "0.5–1 mg (min effective dose); up to 5 mg",
+    "upper_limit": "not established",
+    "time": "Evening, 30 min before sleep",
+    "time_tags": [
+      "evening",
+      "on empty stomach"
+    ],
+    "indications": [
+      "Sleep onset disorders (NIH ODS)",
+      "Jet lag (NIH ODS)",
+      "Shift work (NIH ODS)",
+      "Antioxidant (NIH ODS)"
+    ],
+    "contraindications": [
+      "Autoimmune diseases",
+      "Pregnancy",
+      "Children < 2 years without indication"
+    ],
+    "compatible_with": [
+      "Magnesium glycinate",
+      "L-theanine",
+      "Ashwagandha"
+    ],
+    "incompatible_with": [
+      "Anticoagulants",
+      "Immunosuppressants",
+      "Alcohol"
+    ],
+    "note": "Start with 0.5 mg — not 5–10 mg. Does not cause dependency or suppress endogenous synthesis.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA 2010"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Probiotics",
+    "alt": "Lactobacillus / Bifidobacterium spp.",
+    "category": "supplement",
+    "dose": "1–50 billion CFU/day (strain-dependent)",
+    "upper_limit": "not established",
+    "time": "On empty stomach (30 min before food)",
+    "time_tags": [
+      "on empty stomach",
+      "morning"
+    ],
+    "indications": [
+      "Dysbiosis (NIH ODS)",
+      "AAD — antibiotic-associated diarrhea (NIH ODS)",
+      "IBS (NIH ODS)",
+      "Immunity (NIH ODS)",
+      "Vaginal microbiota (NIH ODS)"
+    ],
+    "contraindications": [
+      "Severe primary immunodeficiency",
+      "Sepsis",
+      "Early post-transplant period"
+    ],
+    "compatible_with": [
+      "Prebiotics (FOS, GOS, inulin)",
+      "Zinc",
+      "Vitamin D3",
+      "L-glutamine"
+    ],
+    "incompatible_with": [
+      "Antibiotics (take 2–3h apart)",
+      "Immunosuppressants"
+    ],
+    "note": "L. rhamnosus GG has the strongest evidence base. Different strains have fundamentally different effects.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "WHO",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Magnesium L-threonate",
+    "alt": "Magtein / Mag-T (brain form)",
+    "category": "supplement",
+    "dose": "1000–2000 mg product (≈144–288 mg Mg²⁺)",
+    "upper_limit": "not established separately",
+    "time": "Evening",
+    "time_tags": [
+      "evening"
+    ],
+    "indications": [
+      "Cognitive function and memory (NIH ODS)",
+      "Anxiety (NIH ODS)",
+      "Neuroprotection (NIH ODS)",
+      "ADHD (NIH ODS)"
+    ],
+    "contraindications": [
+      "Severe CKD",
+      "Sum with other Mg forms to stay within total dose"
+    ],
+    "compatible_with": [
+      "Omega-3 DHA",
+      "Zinc",
+      "Ashwagandha",
+      "B6"
+    ],
+    "incompatible_with": [
+      "Mg overdose when combined with other magnesium forms"
+    ],
+    "note": "Only Mg form with confirmed blood-brain barrier penetration in human studies. Brain-specific application.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "MIT research"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Ashwagandha",
+    "alt": "Withania somnifera / KSM-66 / Sensoril",
+    "category": "supplement",
+    "dose": "300–600 mg/day extract (≥5% withanolides)",
+    "upper_limit": "not established",
+    "time": "With food (evening)",
+    "time_tags": [
+      "with food",
+      "evening"
+    ],
+    "indications": [
+      "Stress / cortisol (NIH ODS)",
+      "Anxiety (NIH ODS)",
+      "Testosterone (NIH ODS)",
+      "Thyroid function (NIH ODS)",
+      "Endurance (NIH ODS)",
+      "Sleep (NIH ODS)"
+    ],
+    "contraindications": [
+      "Pregnancy (may cause miscarriage)",
+      "Hyperthyroidism",
+      "Autoimmune diseases"
+    ],
+    "compatible_with": [
+      "Magnesium",
+      "Melatonin",
+      "Rhodiola",
+      "L-theanine"
+    ],
+    "incompatible_with": [
+      "Sedatives (potentiation)",
+      "Immunosuppressants",
+      "Thyroid hormones (monitor)"
+    ],
+    "note": "KSM-66 and Sensoril are standardized extracts with RCT evidence. 8–12 week cycles with 4-week break.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Curcumin",
+    "alt": "BCM-95 / Longvida / Meriva / Theracurmin",
+    "category": "supplement",
+    "dose": "500–1000 mg/day standardized extract",
+    "upper_limit": "not established",
+    "time": "With food",
+    "time_tags": [
+      "with food",
+      "fat-soluble"
+    ],
+    "indications": [
+      "Chronic inflammation (NIH ODS)",
+      "Joints — osteoarthritis (NIH ODS)",
+      "Antioxidant (NIH ODS)",
+      "Cognition (NIH ODS)",
+      "Metabolic syndrome (NIH ODS)",
+      "IBD (NIH ODS)"
+    ],
+    "contraindications": [
+      "Gallstones",
+      "Anticoagulants",
+      "Pregnancy (high doses)"
+    ],
+    "compatible_with": [
+      "Piperine (↑bioavailability up to 2000%)",
+      "Omega-3",
+      "Boswellia (synergy)"
+    ],
+    "incompatible_with": [
+      "Warfarin (↑anticoagulation)",
+      "Iron supplements (↓absorption)",
+      "Some chemotherapy agents"
+    ],
+    "note": "Bioavailability is negligible without enhancers. Phospholipid complexes (Meriva) or piperine are preferred.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Berberine",
+    "alt": "Berberis aristata / AMPK activator",
+    "category": "supplement",
+    "dose": "500 mg × 2–3 times/day with food",
+    "upper_limit": "not established",
+    "time": "Strictly with food!",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Type 2 diabetes (NIH ODS)",
+      "PCOS (NIH ODS)",
+      "Dyslipidemia — ↓LDL (NIH ODS)",
+      "Gut microbiota (NIH ODS)",
+      "Insulin resistance (NIH ODS)"
+    ],
+    "contraindications": [
+      "Pregnancy — DANGEROUS (uterotonic effect!)",
+      "Hypoglycemia",
+      "Neonatal jaundice"
+    ],
+    "compatible_with": [
+      "Inositol",
+      "Chromium",
+      "Alpha-lipoic acid"
+    ],
+    "incompatible_with": [
+      "Metformin (↑hypoglycemia risk)",
+      "Warfarin",
+      "Cyclosporine",
+      "CYP3A4 substrates"
+    ],
+    "note": "Efficacy comparable to metformin in RCTs. Strictly with food — causes nausea on empty stomach. Inhibits CYP450.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Alpha-lipoic acid",
+    "alt": "ALA / R-ALA (active form)",
+    "category": "supplement",
+    "dose": "300–600 mg/day",
+    "upper_limit": "not established",
+    "time": "On empty stomach",
+    "time_tags": [
+      "on empty stomach"
+    ],
+    "indications": [
+      "Diabetic neuropathy (NIH ODS)",
+      "Universal antioxidant (NIH ODS)",
+      "Insulin resistance (NIH ODS)",
+      "Detoxification (NIH ODS)",
+      "Weight loss (NIH ODS)"
+    ],
+    "contraindications": [
+      "Thiamine (B1) deficiency — replenish first",
+      "Hypoglycemia",
+      "Pregnancy"
+    ],
+    "compatible_with": [
+      "Vitamin C",
+      "Vitamin E",
+      "CoQ10",
+      "Thiamine (B1)"
+    ],
+    "incompatible_with": [
+      "Chemotherapy (antioxidants — debated)",
+      "Thyroid hormones (space 2h apart)"
+    ],
+    "note": "R-ALA is the biologically active form. Take on empty stomach 30 min before meals for maximum absorption.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "NAC",
+    "alt": "N-acetylcysteine — glutathione precursor",
+    "category": "supplement",
+    "dose": "600–1800 mg/day",
+    "upper_limit": "not established",
+    "time": "On empty stomach",
+    "time_tags": [
+      "on empty stomach",
+      "morning"
+    ],
+    "indications": [
+      "Glutathione synthesis / detox (NIH ODS)",
+      "Liver protection (NIH ODS)",
+      "Mucolytic (NIH ODS)",
+      "PCOS (NIH ODS)",
+      "Anxiety / OCD (NIH ODS)"
+    ],
+    "contraindications": [
+      "Asthma (possible bronchospasm)",
+      "Pregnancy without indication"
+    ],
+    "compatible_with": [
+      "Vitamin C",
+      "Selenium",
+      "ALA",
+      "Glycine (↑GSH synthesis)"
+    ],
+    "incompatible_with": [
+      "Nitroglycerin (sharp ↓BP)",
+      "Activated charcoal (adsorbs NAC)"
+    ],
+    "note": "On empty stomach — maximum glutathione synthesis. Sulfur smell of capsules and urine is normal.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "5-HTP",
+    "alt": "5-hydroxytryptophan / Griffonia simplicifolia",
+    "category": "supplement",
+    "dose": "50–300 mg/day (start with 50 mg!)",
+    "upper_limit": "not established",
+    "time": "Evening on empty stomach",
+    "time_tags": [
+      "evening",
+      "on empty stomach"
+    ],
+    "indications": [
+      "Mild depression (NIH ODS)",
+      "Anxiety (NIH ODS)",
+      "Sleep disorders (NIH ODS)",
+      "Carbohydrate cravings (NIH ODS)",
+      "Migraine (NIH ODS)"
+    ],
+    "contraindications": [
+      "SSRIs / MAOIs — SEROTONIN SYNDROME (life-threatening!)",
+      "Pregnancy",
+      "Parkinson's disease"
+    ],
+    "compatible_with": [
+      "Vitamin B6 (cofactor)",
+      "Magnesium",
+      "EGCG"
+    ],
+    "incompatible_with": [
+      "SSRIs (fluoxetine, sertraline, etc.) — CONTRAINDICATED",
+      "MAOIs",
+      "Tramadol",
+      "Triptans"
+    ],
+    "note": "Start strictly with 50 mg. Washout before switching to SSRIs — minimum 2 weeks. Never combine without doctor.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Rhodiola rosea",
+    "alt": "Rhodiola rosea / SHR-5 (standardized extract)",
+    "category": "supplement",
+    "dose": "200–600 mg/day (3% rosavins + 1% salidroside)",
+    "upper_limit": "not established",
+    "time": "Morning on empty stomach (strictly before 2 PM!)",
+    "time_tags": [
+      "morning",
+      "on empty stomach"
+    ],
+    "indications": [
+      "Adaptogen / stress (NIH ODS)",
+      "Chronic fatigue (NIH ODS)",
+      "Endurance (NIH ODS)",
+      "Mild depression (NIH ODS)",
+      "Cognition (NIH ODS)"
+    ],
+    "contraindications": [
+      "Bipolar disorder (mania risk)",
+      "Manic phase",
+      "Pregnancy"
+    ],
+    "compatible_with": [
+      "Ashwagandha",
+      "L-theanine",
+      "B-complex",
+      "CoQ10"
+    ],
+    "incompatible_with": [
+      "SSRIs (caution)",
+      "Antidiabetics (↓glucose)",
+      "Anticoagulants"
+    ],
+    "note": "STRICTLY before 2 PM — pronounced stimulating effect disrupts sleep. 6–8 week cycles with a break.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "L-theanine",
+    "alt": "Theanine from green tea",
+    "category": "amino_acid",
+    "dose": "100–400 mg/day",
+    "upper_limit": "not established",
+    "time": "With food (morning)",
+    "time_tags": [
+      "with food",
+      "morning"
+    ],
+    "indications": [
+      "Anxiety without sedation (NIH ODS)",
+      "Focus + caffeine synergy (NIH ODS)",
+      "Sleep quality (NIH ODS)",
+      "Cognitive function (NIH ODS)"
+    ],
+    "contraindications": [
+      "Antihypertensives (caution)",
+      "Pregnancy (insufficient data)"
+    ],
+    "compatible_with": [
+      "Caffeine (2:1 theanine:caffeine)",
+      "Magnesium",
+      "Melatonin (for sleep)",
+      "Ashwagandha"
+    ],
+    "incompatible_with": [
+      "Antihypertensives at low blood pressure"
+    ],
+    "note": "Enhances alpha EEG waves — relaxation without drowsiness. Optimal stack: 200 mg theanine + 100 mg caffeine.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Creatine",
+    "alt": "Creatine monohydrate",
+    "category": "amino_acid",
+    "dose": "3–5 g/day; loading phase: 20 g × 5 days",
+    "upper_limit": "not established",
+    "time": "With food (post-workout)",
+    "time_tags": [
+      "with food",
+      "post-workout"
+    ],
+    "indications": [
+      "Muscle strength and mass (NIH ODS)",
+      "Endurance (NIH ODS)",
+      "Cognitive function (NIH ODS)",
+      "Neuroprotection — research (NIH ODS)",
+      "Depression — research (NIH ODS)"
+    ],
+    "contraindications": [
+      "CKD (monitor creatinine)",
+      "Severe dehydration"
+    ],
+    "compatible_with": [
+      "Carbohydrates (↑muscle transport)",
+      "Beta-alanine",
+      "Magnesium",
+      "Protein"
+    ],
+    "incompatible_with": [
+      "NSAIDs long-term (kidney burden)"
+    ],
+    "note": "Monohydrate is the most studied and economical form. Loading phase is optional. Drink 2.5–3 L water/day.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate",
+      "ISSN"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "L-Glutamine",
+    "alt": "Conditionally essential amino acid",
+    "category": "amino_acid",
+    "dose": "5–10 g/day; GI: 5 g × 3 times/day",
+    "upper_limit": "not established",
+    "time": "On empty stomach",
+    "time_tags": [
+      "on empty stomach",
+      "morning"
+    ],
+    "indications": [
+      "Leaky gut syndrome (NIH ODS)",
+      "Immunity (NIH ODS)",
+      "Muscle recovery (NIH ODS)",
+      "Alcohol/sugar cravings (NIH ODS)"
+    ],
+    "contraindications": [
+      "Oncology (without doctor's consent)",
+      "CKD",
+      "Cirrhosis (ammonia buildup)"
+    ],
+    "compatible_with": [
+      "Zinc",
+      "Probiotics",
+      "Vitamin D3",
+      "B5"
+    ],
+    "incompatible_with": [
+      "Heat destroys glutamine — use room temperature water only"
+    ],
+    "note": "Conditionally essential during stress and exertion. Dissolve powder in room temperature water, do not heat.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Collagen",
+    "alt": "Hydrolysate / peptides type I, II, III",
+    "category": "amino_acid",
+    "dose": "5–15 g/day hydrolyzed peptides",
+    "upper_limit": "not established",
+    "time": "On empty stomach (morning)",
+    "time_tags": [
+      "on empty stomach",
+      "morning"
+    ],
+    "indications": [
+      "Joints and cartilage — type II (NIH ODS)",
+      "Skin — elasticity, type I (NIH ODS)",
+      "Gut health (NIH ODS)",
+      "Bones (NIH ODS)",
+      "Muscle mass (NIH ODS)"
+    ],
+    "contraindications": [
+      "Allergy to source (fish / beef / poultry)",
+      "Phenylketonuria"
+    ],
+    "compatible_with": [
+      "Vitamin C (collagen synthesis cofactor!)",
+      "L-lysine",
+      "Hyaluronic acid",
+      "Zinc",
+      "Silicon"
+    ],
+    "incompatible_with": [
+      "No significant drug interactions established"
+    ],
+    "note": "Marine collagen (type I) has high peptide bioavailability. Take on empty stomach with Vitamin C.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "UpToDate"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Lactase",
+    "alt": "Lactase / β-galactosidase",
+    "category": "enzyme",
+    "dose": "1000–9000 FCC LU, 15 min before dairy",
+    "upper_limit": "not established",
+    "time": "Before food (15 min prior)",
+    "time_tags": [
+      "before food"
+    ],
+    "indications": [
+      "Lactase deficiency (NIH ODS)",
+      "Lactose intolerance — bloating, diarrhea (NIH ODS)",
+      "IBS with lactose trigger (NIH ODS)"
+    ],
+    "contraindications": [
+      "Allergy to fungal enzymes (Aspergillus)",
+      "Galactosemia"
+    ],
+    "compatible_with": [
+      "Probiotics (Lactobacillus)",
+      "Zinc",
+      "Calcium"
+    ],
+    "incompatible_with": [
+      "No significant drug interactions"
+    ],
+    "note": "Take immediately before or with dairy products. Drops are more convenient — add to milk 24h before drinking.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Lipase",
+    "alt": "Lipase / pancreatic lipase",
+    "category": "enzyme",
+    "dose": "10,000–25,000 FIP units with each meal",
+    "upper_limit": "not established",
+    "time": "With food (at the start of meal)",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Pancreatic exocrine insufficiency (NIH ODS)",
+      "Fat malabsorption — steatorrhea (NIH ODS)",
+      "Cystic fibrosis (NIH ODS)",
+      "Chronic pancreatitis (NIH ODS)"
+    ],
+    "contraindications": [
+      "Acute pancreatitis",
+      "Pork allergy (enzyme source)",
+      "Gout (high doses ↑uric acid)"
+    ],
+    "compatible_with": [
+      "Amylase",
+      "Proteases",
+      "Bile acids (↑efficacy)"
+    ],
+    "incompatible_with": [
+      "Antacids (↓activity at neutral pH)",
+      "PPIs (caution)"
+    ],
+    "note": "Take at the beginning of a meal, not after. Pancreatin (lipase + amylase + protease complex) is the most physiological option.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Amylase",
+    "alt": "Amylase / pancreatic amylase",
+    "category": "enzyme",
+    "dose": "As part of pancreatin: 25,000–80,000 units",
+    "upper_limit": "not established",
+    "time": "With food (at the start of meal)",
+    "time_tags": [
+      "with food"
+    ],
+    "indications": [
+      "Carbohydrate digestion impairment (NIH ODS)",
+      "Bloating and gas after starchy foods (NIH ODS)",
+      "Pancreatic insufficiency (NIH ODS)"
+    ],
+    "contraindications": [
+      "Acute pancreatitis",
+      "Allergy to enzyme preparations"
+    ],
+    "compatible_with": [
+      "Lipase",
+      "Proteases",
+      "Probiotics"
+    ],
+    "incompatible_with": [
+      "Antacids (alkaline pH reduces activity)"
+    ],
+    "note": "Usually part of pancreatin together with lipase and proteases. Isolated amylase supplementation is less studied.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Proteases",
+    "alt": "Trypsin / Chymotrypsin / Bromelain complex",
+    "category": "enzyme",
+    "dose": "Systemic: 100,000–400,000 units/day; digestive: as part of pancreatin",
+    "upper_limit": "not established",
+    "time": "On empty stomach (systemic) / with food (digestive)",
+    "time_tags": [
+      "on empty stomach",
+      "with food"
+    ],
+    "indications": [
+      "Protein digestion impairment (NIH ODS)",
+      "Systemic anti-inflammatory effect (NIH ODS)",
+      "Post-surgical edema and inflammation (NIH ODS)",
+      "Thrombosis — adjunctive (NIH ODS)",
+      "Pancreatic insufficiency (NIH ODS)"
+    ],
+    "contraindications": [
+      "Anticoagulants (potentiation!)",
+      "Before surgery (stop 2 weeks prior)",
+      "Peptic ulcer (systemic use)",
+      "Coagulation disorders"
+    ],
+    "compatible_with": [
+      "Lipase",
+      "Amylase",
+      "Rutin (↑anti-inflammatory)",
+      "Bromelain"
+    ],
+    "incompatible_with": [
+      "Warfarin (↑anticoagulation)",
+      "High-dose Aspirin",
+      "Antibiotics (space 2h apart)"
+    ],
+    "note": "Systemic use (empty stomach) — anti-inflammatory and anti-edema effect. Digestive use (with food) — supports protein digestion.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Alpha-galactosidase",
+    "alt": "Alpha-galactosidase / Beano",
+    "category": "enzyme",
+    "dose": "150–300 GalU, 15 min before legumes / cruciferous vegetables",
+    "upper_limit": "not established",
+    "time": "Before food (15 min prior)",
+    "time_tags": [
+      "before food"
+    ],
+    "indications": [
+      "Gas from legumes (NIH ODS)",
+      "Bloating from cruciferous vegetables (NIH ODS)",
+      "Oligosaccharide intolerance (FODMAP) (NIH ODS)"
+    ],
+    "contraindications": [
+      "Galactosemia (STRICTLY CONTRAINDICATED!)",
+      "Allergy to fungal enzymes",
+      "Type 1 diabetes (caution — ↑sugar absorption)"
+    ],
+    "compatible_with": [
+      "Lactase",
+      "Probiotics",
+      "Digestive enzyme complexes"
+    ],
+    "incompatible_with": [
+      "No significant drug interactions"
+    ],
+    "note": "Take immediately before or at the start of a meal with legumes. In galactosemia — strictly forbidden: the enzyme releases galactose.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Bromelain",
+    "alt": "Bromelain / pineapple protease",
+    "category": "enzyme",
+    "dose": "200–400 mg/day (500–1000 GDU); anti-inflammatory: 500–2000 mg",
+    "upper_limit": "not established",
+    "time": "On empty stomach (systemic) / with food (digestive)",
+    "time_tags": [
+      "on empty stomach",
+      "with food"
+    ],
+    "indications": [
+      "Inflammation and edema (NIH ODS)",
+      "Osteoarthritis (NIH ODS)",
+      "Sinusitis (NIH ODS)",
+      "Protein digestion impairment (NIH ODS)",
+      "Sports injuries and bruising (NIH ODS)"
+    ],
+    "contraindications": [
+      "Anticoagulants — warfarin (↑bleeding!)",
+      "Pineapple allergy",
+      "Before surgery (stop 2 weeks prior)",
+      "Pregnancy (high doses)"
+    ],
+    "compatible_with": [
+      "Curcumin (↑anti-inflammatory synergy)",
+      "Quercetin",
+      "Proteases",
+      "Boswellia"
+    ],
+    "incompatible_with": [
+      "Warfarin (↑bleeding)",
+      "Aspirin",
+      "Tetracyclines (↑antibiotic absorption)",
+      "Amoxicillin"
+    ],
+    "note": "On empty stomach — systemic anti-inflammatory effect. With food — digestive only. For systemic action GDU ≥ 1800 is needed.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Papain",
+    "alt": "Papain / papaya protease",
+    "category": "enzyme",
+    "dose": "100–300 mg/day (10–100 USP units/mg)",
+    "upper_limit": "not established",
+    "time": "On empty stomach (systemic) / with food (digestive)",
+    "time_tags": [
+      "on empty stomach",
+      "with food"
+    ],
+    "indications": [
+      "Protein digestion impairment (NIH ODS)",
+      "Anti-inflammatory effect (NIH ODS)",
+      "Wound healing — topical (NIH ODS)",
+      "Sore throat — lozenges (NIH ODS)"
+    ],
+    "contraindications": [
+      "Papaya / latex allergy (cross-reaction!)",
+      "Anticoagulants",
+      "Pregnancy (may stimulate uterus)",
+      "Before surgery"
+    ],
+    "compatible_with": [
+      "Bromelain",
+      "Proteases",
+      "Curcumin"
+    ],
+    "incompatible_with": [
+      "Warfarin (↑anticoagulation)",
+      "Amoxicillin (↑absorption)"
+    ],
+    "note": "Cross-allergy with latex — important for latex-allergic individuals. Topical use (ointments) has a separate safety profile.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Ginkgo biloba",
+    "alt": "Ginkgo biloba / EGb 761 / LI 1370",
+    "category": "supplement",
+    "dose": "120–240 mg/day standardized extract (24% flavonoids, 6% terpenes)",
+    "upper_limit": "not established",
+    "time": "With food (morning or morning + noon)",
+    "time_tags": [
+      "with food",
+      "morning"
+    ],
+    "indications": [
+      "Cognitive function and memory (NIH ODS)",
+      "Dementia and Alzheimer's — adjunctive (NIH ODS)",
+      "Peripheral circulation disorders (EFSA)",
+      "Tinnitus (NIH ODS)",
+      "Anxiety (NIH ODS)",
+      "Altitude sickness (NIH ODS)"
+    ],
+    "contraindications": [
+      "Anticoagulants / antiplatelets — STRICT CAUTION!",
+      "Epilepsy (lowers seizure threshold)",
+      "Pregnancy",
+      "Before surgery (stop 2 weeks prior)"
+    ],
+    "compatible_with": [
+      "Phosphatidylserine",
+      "Bacopa monnieri",
+      "Vitamin E (caution — both ↑bleeding)",
+      "Ginseng"
+    ],
+    "incompatible_with": [
+      "Warfarin (↑bleeding — serious interaction!)",
+      "Aspirin / NSAIDs",
+      "Omega-3 (↑antiplatelet effect)",
+      "SSRIs (caution)",
+      "Antiepileptics"
+    ],
+    "note": "Standardized extract EGb 761 has the strongest evidence base. Effect develops over 4–8 weeks. Never combine with anticoagulants without medical supervision.",
+    "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.",
+    "sources": [
+      "NIH ODS",
+      "EFSA"
+    ]
+  }
+]

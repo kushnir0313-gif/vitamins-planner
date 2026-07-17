@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vitamin Plan">
+<title>Vitamins Daily Planner</title>
+<meta name="theme-color" content="#1E3A8A">
+<meta name="description" content="Build a daily supplement schedule from 54 vitamins, minerals, supplements, amino acids, fatty acids, and enzymes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vitamins Daily Planner">
+<meta property="og:description" content="Select supplements and build a practical daily schedule using timing and compatibility data.">
+<meta property="og:image" content="icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vitamins Daily Planner">
+<meta name="twitter:description" content="Select supplements and build a practical daily schedule using timing and compatibility data.">
+<meta name="twitter:image" content="icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#EEF2FF;--card:#FFFFFF;--card2:#F5F7FF;
+  --text:#1E293B;--sub:#64748B;--border:#CBD5E1;
+  --accent:#3B82F6;--accent2:#1D4ED8;
+  --hdr1:#1E3A8A;--hdr2:#3B82F6;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
+  --gb:#F0FDF4;--gt:#166534;--gb2:#86EFAC;
+  --rb:#FFF5F5;--rt:#B91C1C;--rb2:#FCA5A5;
+  --bb:#EFF6FF;--bt:#1D4ED8;--bb2:#93C5FD;
+  --ob:#FFFBEB;--ot:#92400E;--ob2:#FCD34D;
+  --pb:#FAF5FF;--pt2:#7E22CE;--pb2:#D8B4FE;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,'SF Pro Text',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;min-height:100vh}
+.hidden{display:none!important}
+
+/* ── STICKY HEADER ── */
+.sticky-top{position:sticky;top:calc(52px + var(--safe-top));z-index:190;will-change:transform;-webkit-transform:translateZ(0);transform:translateZ(0)}
+
+.hdr{background:linear-gradient(135deg,var(--hdr1),var(--hdr2));
+  padding:14px 16px;
+  box-shadow:0 2px 16px rgba(30,58,138,.35)}
+.ht{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.logo{font-size:26px}.htx{flex:1}
+.ttl{font-size:17px;font-weight:700;color:#FFF;letter-spacing:-.2px}
+.hsub{font-size:11px;color:rgba(255,255,255,.72);margin-top:2px}
+.cnt-badge{background:rgba(255,255,255,.2);color:#FFF;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.sw{position:relative}
+.sico{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:rgba(255,255,255,.55);pointer-events:none}
+.sinput{width:100%;padding:10px 14px 10px 34px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.28);
+  border-radius:12px;color:#FFF;font-size:15px;outline:none;-webkit-appearance:none}
+.sinput::placeholder{color:rgba(255,255,255,.52)}
+
+.flt{background:#FFF;border-bottom:1px solid var(--border);
+  display:flex;gap:6px;padding:10px 16px;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.flt::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);
+  background:var(--bg);color:var(--sub);font-size:13px;font-weight:500;
+  cursor:pointer;white-space:nowrap;transition:all .15s;-webkit-appearance:none}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#FFF;box-shadow:0 2px 8px rgba(59,130,246,.3)}
+
+.sb{background:var(--card2);border-bottom:1px solid var(--border);
+  display:flex;gap:8px;padding:8px 16px;font-size:12px;color:var(--sub);align-items:center}
+.sc{background:var(--accent);color:#FFF;border-radius:10px;padding:2px 9px;font-size:12px;font-weight:700}
+
+/* ── CARDS ── */
+.lst{padding:12px 16px calc(var(--safe-bot) + 28px)}
+.card{background:#FFF;border-radius:18px;margin-bottom:10px;overflow:hidden;
+  box-shadow:0 1px 6px rgba(0,0,0,.07);border:1px solid var(--border)}
+.card.open{box-shadow:0 4px 20px rgba(59,130,246,.18);border-color:#93C5FD}
+.ch{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;
+  cursor:pointer;user-select:none;-webkit-user-select:none}
+.ce{font-size:30px;flex-shrink:0;margin-top:2px}.ci{flex:1;min-width:0}
+.cn{font-size:15px;font-weight:600;color:var(--text);margin-bottom:2px}
+.ca{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.bv{background:#DBEAFE;color:#1D4ED8}.bm{background:#D1FAE5;color:#065F46}
+.bb2{background:#FEF9C3;color:#854D0E}.bo{background:#EDE9FE;color:#5B21B6}
+.br{background:#F1F5F9;color:#475569}.be{background:#FCE7F3;color:#9D174D}
+.tp{font-size:11px;background:var(--ob);color:var(--ot);border:1px solid var(--ob2);padding:2px 8px;border-radius:8px;font-weight:500}
+.cv{display:flex;align-items:center;padding-top:2px}
+.chv{color:#94A3B8;font-size:22px;line-height:1;transition:transform .25s}
+.card.open .chv{transform:rotate(180deg)}
+.cprev{padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:5px}
+.pt{font-size:11px;padding:3px 8px;border-radius:6px;font-weight:500;background:var(--gb);color:var(--gt);border:1px solid var(--gb2)}
+
+/* ── DETAIL ── */
+.det{display:none;border-top:1px solid #EFF6FF;padding:4px 16px 16px;background:linear-gradient(180deg,#F5F9FF,#FFF 50%)}
+.card.open .det{display:block}
+.ds{margin-top:13px}
+.dl{font-size:10px;font-weight:800;color:var(--accent2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+.dd{font-size:19px;font-weight:700;color:var(--accent2)}
+.du{font-size:11px;color:var(--rt);font-weight:600;margin-top:4px;padding:3px 10px;background:var(--rb);border-radius:8px;display:inline-block}
+.tcs{display:flex;flex-wrap:wrap;gap:6px}
+.tc{background:var(--ob);color:var(--ot);border:1px solid var(--ob2);font-size:12px;padding:4px 12px;border-radius:20px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12px;padding:4px 10px;border-radius:8px;font-weight:500;line-height:1.4}
+.tg{background:var(--gb);color:var(--gt);border:1px solid var(--gb2)}
+.tr2{background:var(--rb);color:var(--rt);border:1px solid var(--rb2)}
+.tb{background:var(--bb);color:var(--bt);border:1px solid var(--bb2)}
+.nb{margin-top:13px;background:#EFF6FF;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:11px 13px}
+.nbl{font-size:10px;font-weight:800;color:var(--accent2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.nb p{font-size:13px;color:#334155;line-height:1.65}
+.db{margin-top:13px;background:#FFF7ED;border-radius:12px;padding:12px 14px;border:1.5px solid #FCD34D}
+.db p{font-size:13px;color:#78350F;line-height:1.7;text-align:center;font-weight:500}
+.empty{text-align:center;padding:60px 20px;color:var(--sub)}
+.ei{font-size:48px;margin-bottom:12px}.empty p{font-size:14px;line-height:1.6}
+
+/* ── APP NAVIGATION ── */
+.app-nav{position:sticky;top:0;z-index:220;display:grid;grid-template-columns:1fr 1fr 42px;
+  gap:4px;padding:calc(var(--safe-top) + 6px) 12px 6px;background:#FFF;border-bottom:1px solid var(--border)}
+.view-tab{height:40px;border:0;background:transparent;color:var(--sub);font-size:14px;font-weight:700;
+  border-radius:7px;cursor:pointer}
+.view-tab.on{background:#DBEAFE;color:#1D4ED8}
+.account-btn{width:42px;height:40px;border:1px solid var(--border);border-radius:7px;background:#FFF;
+  color:var(--sub);font-size:20px;font-weight:700;cursor:pointer}
+.view.hidden{display:none}
+
+/* ── PLANNER ── */
+.planner{max-width:760px;margin:0 auto;padding-bottom:calc(var(--safe-bot) + 32px)}
+.planner-head{padding:22px 16px 18px;background:#1E3A8A;color:#FFF}
+.planner-title{font-size:23px;font-weight:800;letter-spacing:0}
+.planner-sub{font-size:13px;color:#BFDBFE;margin-top:5px;line-height:1.5}
+.planner-section{padding:18px 16px;background:#FFF;border-bottom:1px solid var(--border)}
+.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:13px}
+.section-title{font-size:15px;font-weight:800;color:var(--text)}
+.section-count{font-size:12px;font-weight:700;color:var(--accent2)}
+.text-btn{height:32px;border:1px solid var(--border);border-radius:6px;background:#FFF;color:var(--accent2);
+  padding:0 10px;font-size:12px;font-weight:800;cursor:pointer}
+.time-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.time-field label{display:block;color:var(--sub);font-size:11px;font-weight:700;margin-bottom:5px}
+.time-picker{height:42px;display:grid;grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr);
+  align-items:center;border:1px solid var(--border);border-radius:7px;background:var(--card2);overflow:hidden}
+.time-picker:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #DBEAFE}
+.time-wheel{width:100%;height:40px;border:0;background:transparent;color:var(--text);
+  font-size:16px;font-weight:700;text-align:center;text-align-last:center;padding:0 2px;outline:none}
+.time-separator{text-align:center;color:var(--sub);font-size:16px;font-weight:800}
+.routine-status{display:none;margin-top:10px;padding:9px 10px;border-radius:6px;background:var(--rb);
+  color:var(--rt);font-size:12px;font-weight:700;line-height:1.4}
+.routine-status.show{display:block}
+.planner-search{width:100%;height:44px;border:1px solid var(--border);border-radius:7px;
+  background:var(--card2);font-size:15px;color:var(--text);padding:0 12px;outline:none}
+.planner-search:focus{border-color:var(--accent);box-shadow:0 0 0 3px #DBEAFE}
+.selector-list{margin-top:10px;border-top:1px solid var(--border);max-height:390px;overflow:auto}
+.selector-row{display:grid;grid-template-columns:28px 38px minmax(0,1fr) auto;gap:8px;align-items:center;
+  min-height:62px;border-bottom:1px solid #E2E8F0;padding:8px 2px}
+.selector-check{width:22px;height:22px;accent-color:var(--accent)}
+.selector-icon{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;font-size:18px}
+.si-vitamin{background:#DBEAFE}.si-mineral{background:#D1FAE5}.si-supplement{background:#FEF9C3}
+.si-fatty_acid{background:#EDE9FE}.si-amino_acid{background:#F1F5F9}.si-enzyme{background:#FCE7F3}
+.selector-name{font-size:14px;font-weight:700}.selector-meta{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.35}
+.stepper{display:grid;grid-template-columns:32px 28px 32px;align-items:center}
+.stepper button{width:32px;height:32px;border:1px solid var(--border);background:#FFF;color:var(--accent2);
+  font-size:20px;line-height:1;border-radius:6px;cursor:pointer}
+.stepper span{text-align:center;font-size:13px;font-weight:800}
+.selector-controls{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.mode-select{height:28px;max-width:104px;border:1px solid var(--border);border-radius:6px;background:#FFF;
+  color:#475569;font-size:11px;padding:0 5px}
+.planner-actions{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:14px}
+.primary-btn,.secondary-btn{height:44px;border-radius:7px;font-weight:800;font-size:14px;cursor:pointer}
+.primary-btn{border:0;background:var(--accent2);color:#FFF;padding:0 18px}
+.secondary-btn{border:1px solid var(--border);background:#FFF;color:var(--sub);padding:0 14px}
+.schedule-area{padding:18px 16px}
+.schedule-empty{padding:34px 18px;text-align:center;color:var(--sub);font-size:13px;line-height:1.6;
+  border:1px dashed #94A3B8;border-radius:7px;background:#FFF}
+.timeline-slot{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;margin-bottom:12px}
+.slot-time{font-size:16px;font-weight:800;color:var(--accent2);padding-top:12px}
+.slot-card{background:#FFF;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.slot-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card2);border-bottom:1px solid #E2E8F0}
+.slot-label{font-size:12px;font-weight:800;color:#475569}
+.schedule-item{padding:11px 12px;border-bottom:1px solid #E2E8F0}
+.schedule-item:last-child{border-bottom:0}
+.schedule-name{font-size:14px;font-weight:800}.schedule-dose{font-size:12px;color:#334155;margin-top:4px;line-height:1.45}
+.schedule-note{font-size:11px;color:var(--sub);margin-top:4px}
+.warning-box{margin-bottom:14px;background:#FFF7ED;border:1px solid #F59E0B;border-radius:7px;padding:12px}
+.warning-title{font-size:13px;font-weight:800;color:#9A3412;margin-bottom:7px}
+.warning-item{font-size:12px;color:#7C2D12;line-height:1.5;margin-top:5px}
+.schedule-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.schedule-toolbar .section-title{margin:0}
+.copy-btn{height:36px;border:1px solid var(--border);background:#FFF;color:var(--accent2);
+  border-radius:7px;padding:0 12px;font-size:12px;font-weight:800;cursor:pointer}
+.medical-note{margin:0 16px 18px;padding:12px 14px;border-left:4px solid #F59E0B;background:#FFFBEB;
+  color:#78350F;font-size:12px;line-height:1.55}
+.install-view{min-height:100vh;padding:calc(var(--safe-top) + 22px) 16px calc(var(--safe-bot) + 28px);
+  background:linear-gradient(180deg,#DBEAFE 0,#EEF2FF 42%,#FFF 100%);display:flex;align-items:center}
+.install-view.hidden{display:none}
+.install-panel{width:100%;max-width:520px;margin:0 auto}
+.install-icon{width:78px;height:78px;border-radius:18px;background:#FFF;display:grid;place-items:center;
+  font-size:40px;box-shadow:0 10px 30px rgba(30,58,138,.22);margin-bottom:18px}
+.install-kicker{font-size:12px;font-weight:800;color:#1D4ED8;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.install-title{font-size:30px;line-height:1.08;font-weight:850;color:#172554;letter-spacing:0;margin-bottom:10px}
+.install-copy{font-size:15px;line-height:1.55;color:#334155;margin-bottom:18px}
+.install-actions{display:grid;gap:10px;margin-bottom:18px}
+.install-btn{height:50px;border-radius:8px;border:0;background:#1D4ED8;color:#FFF;font-size:15px;font-weight:850;
+  cursor:pointer;box-shadow:0 8px 20px rgba(29,78,216,.22)}
+.install-btn[disabled]{background:#94A3B8;box-shadow:none;cursor:default}
+.open-btn{height:46px;border-radius:8px;border:1px solid var(--border);background:#FFF;color:#1D4ED8;
+  font-size:14px;font-weight:850;cursor:pointer}
+.install-steps{background:#FFF;border:1px solid var(--border);border-radius:8px;padding:13px 14px}
+.install-steps-title{font-size:13px;font-weight:850;color:#1E293B;margin-bottom:9px}
+.install-steps ol{padding-left:20px;color:#475569;font-size:13px;line-height:1.55}
+.install-note{margin-top:12px;color:#64748B;font-size:12px;line-height:1.45}
+@media(max-width:430px){
+  .time-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .planner-title{font-size:21px}
+  .install-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<section class="install-view hidden" id="InstallView">
+  <div class="install-panel">
+    <div class="install-icon">💊</div>
+    <div class="install-kicker">Subscriber bonus</div>
+    <h1 class="install-title">Vitamins Daily Planner</h1>
+    <p class="install-copy">Add the app icon to your phone and open your personal vitamin schedule like a regular mobile app.</p>
+    <div class="install-actions">
+      <button class="install-btn" id="InstallButton" type="button">Install app</button>
+      <button class="open-btn" type="button" onclick="openMainApp()">Open app</button>
+    </div>
+    <div class="install-steps" id="InstallSteps"></div>
+    <p class="install-note">The app runs from this protected bonus page. After installation, the phone opens it from the home-screen icon.</p>
+  </div>
+</section>
+
+<nav class="app-nav" aria-label="Application views">
+  <button class="view-tab" id="PlannerTab" onclick="switchView('planner')">Schedule</button>
+  <button class="view-tab on" id="LibraryTab" onclick="switchView('library')">Reference</button>
+  <button class="account-btn" type="button" onclick="signOutSubscriber()" aria-label="Sign out" title="Sign out">↪</button>
+</nav>
+
+<main class="view hidden" id="PlannerView">
+  <div class="planner">
+    <header class="planner-head">
+      <div class="planner-title">Daily Supplement Schedule</div>
+      <div class="planner-sub">Timing and compatibility from the 54-entry reference</div>
+    </header>
+
+    <section class="planner-section">
+      <div class="section-head">
+        <div class="section-title">Daily routine</div>
+        <button class="text-btn" type="button" onclick="resetRoutine()">Reset times</button>
+      </div>
+      <div class="time-grid" id="TimeGrid">
+        <div class="time-field"><label for="WakeTimeHour">Wake</label><div class="time-picker" data-time-for="WakeTime"><select class="time-wheel" id="WakeTimeHour" data-part="hour"></select><span class="time-separator">:</span><select class="time-wheel" data-part="minute" aria-label="Wake minutes"></select></div><input id="WakeTime" type="hidden" value="06:30"></div>
+        <div class="time-field"><label for="BreakfastTimeHour">Breakfast</label><div class="time-picker" data-time-for="BreakfastTime"><select class="time-wheel" id="BreakfastTimeHour" data-part="hour"></select><span class="time-separator">:</span><select class="time-wheel" data-part="minute" aria-label="Breakfast minutes"></select></div><input id="BreakfastTime" type="hidden" value="08:00"></div>
+        <div class="time-field"><label for="LunchTimeHour">Lunch</label><div class="time-picker" data-time-for="LunchTime"><select class="time-wheel" id="LunchTimeHour" data-part="hour"></select><span class="time-separator">:</span><select class="time-wheel" data-part="minute" aria-label="Lunch minutes"></select></div><input id="LunchTime" type="hidden" value="13:00"></div>
+        <div class="time-field"><label for="WorkoutTimeHour">Workout</label><div class="time-picker" data-time-for="WorkoutTime"><select class="time-wheel" id="WorkoutTimeHour" data-part="hour"></select><span class="time-separator">:</span><select class="time-wheel" data-part="minute" aria-label="Workout minutes"></select></div><input id="WorkoutTime" type="hidden" value="18:00"></div>
+        <div class="time-field"><label for="DinnerTimeHour">Dinner</label><div class="time-picker" data-time-for="DinnerTime"><select class="time-wheel" id="DinnerTimeHour" data-part="hour"></select><span class="time-separator">:</span><select class="time-wheel" data-part="minute" aria-label="Dinner minutes"></select></div><input id="DinnerTime" type="hidden" value="19:00"></div>
+        <div class="time-field"><label for="SleepTimeHour">Sleep</label><div class="time-picker" data-time-for="SleepTime"><select class="time-wheel" id="SleepTimeHour" data-part="hour"></select><span class="time-separator">:</span><select class="time-wheel" data-part="minute" aria-label="Sleep minutes"></select></div><input id="SleepTime" type="hidden" value="23:00"></div>
+      </div>
+      <div class="routine-status" id="RoutineStatus"></div>
+    </section>
+
+    <section class="planner-section">
+      <div class="section-head">
+        <div class="section-title">Selected substances</div>
+        <span class="section-count" id="SelectedCount">0 selected</span>
+      </div>
+      <input class="planner-search" id="PlannerSearch" type="search" placeholder="Search 54 entries" autocomplete="off">
+      <div class="selector-list" id="SelectorList"></div>
+      <div class="planner-actions">
+        <button class="primary-btn" onclick="buildSchedule()">Build schedule</button>
+        <button class="secondary-btn" onclick="clearPlanner()">Clear selection</button>
+      </div>
+    </section>
+
+    <section class="schedule-area" id="ScheduleArea">
+      <div class="schedule-empty">Select substances and build a schedule.</div>
+    </section>
+    <div class="medical-note"><strong>Safety:</strong> This schedule organizes reference data; it does not prescribe a dose or replace medical advice. Check diagnoses, medicines, pregnancy, laboratory results, and doses with a qualified clinician.</div>
+  </div>
+</main>
+
+<section class="view" id="LibraryView">
+<!-- STICKY BLOCK: header + filters + stats -->
+<div class="sticky-top">
+  <div class="hdr">
+    <div class="ht">
+      <span class="logo">💊</span>
+      <div class="htx">
+        <div class="ttl">Vitamins, Supplements & Enzymes</div>
+        <div class="hsub">Knowledge Base · NIH ODS · EFSA · 54 entries</div>
+      </div>
+      <span class="cnt-badge" id="SC">—</span>
+    </div>
+    <div class="sw">
+      <span class="sico">🔍</span>
+      <input class="sinput" id="Q" type="search" placeholder="Search: vitamin, indication, contraindication..." autocomplete="off" spellcheck="false" oninput="render()">
+    </div>
+  </div>
+
+  <div class="flt" id="F">
+    <button class="chip on" data-f="">🌐 All</button>
+    <button class="chip" data-f="vitamin">💊 Vitamins</button>
+    <button class="chip" data-f="mineral">⚡ Minerals</button>
+    <button class="chip" data-f="supplement">🌿 Supplements</button>
+    <button class="chip" data-f="fatty_acid">🐟 Fatty acids</button>
+    <button class="chip" data-f="amino_acid">🧬 Amino acids</button>
+    <button class="chip" data-f="enzyme">🔬 Enzymes</button>
+    <button class="chip" data-t="0">🌅 Morning</button>
+    <button class="chip" data-t="1">🌙 Evening</button>
+    <button class="chip" data-t="2">🍽 With food</button>
+    <button class="chip" data-t="3">⏰ Empty stomach</button>
+  </div>
+
+  <div class="sb">
+    <span id="ST">Loading...</span>
+  </div>
+</div>
+
+<div class="lst" id="L"></div>
+</section>
+
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+const DATA=[{"id": 1, "name": "Vitamin A", "alt": "Retinol / β-carotene", "category": "vitamin", "dose": "700–900 mcg RAE/day", "upper_limit": "3000 mcg/day", "time": "With food", "time_tags": ["with food", "fat-soluble"], "indications": ["Vision (NIH ODS)", "Immunity (NIH ODS)", "Skin and mucous membranes (EFSA 2019)", "Growth and development (WHO NRV)"], "contraindications": ["Pregnancy (megadoses)", "Liver disease", "Hypervitaminosis A"], "compatible_with": ["Vitamin E", "Zinc", "Vitamin D"], "incompatible_with": ["Isotretinoin", "Megadoses of Vitamin E"], "note": "Fat-soluble, accumulates in the liver. β-carotene from food is safer regarding overdose risk.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2019"]}, {"id": 2, "name": "Vitamin D3", "alt": "Cholecalciferol", "category": "vitamin", "dose": "600–800 IU/day; therapeutic 1000–4000 IU", "upper_limit": "4000 IU/day", "time": "Morning with food", "time_tags": ["with food", "morning", "fat-soluble"], "indications": ["Bones and teeth (EFSA 2016)", "Immunity (NIH ODS)", "Depression (NIH ODS)", "Muscle function (EFSA 2016)", "Autoimmunity (NIH ODS)"], "contraindications": ["Hypercalcemia", "Sarcoidosis", "Granulomatous diseases"], "compatible_with": ["Calcium", "Magnesium", "Vitamin K2", "Zinc"], "incompatible_with": ["Thiazide diuretics (↑Ca)", "Digitalis"], "note": "Take in the morning with fatty food. K2 directs calcium to bones. Monitor 25(OH)D blood levels.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2016"]}, {"id": 3, "name": "Vitamin E", "alt": "Tocopherol (mixed)", "category": "vitamin", "dose": "15 mg/day (α-TE)", "upper_limit": "1000 mg/day", "time": "With food", "time_tags": ["with food", "fat-soluble"], "indications": ["Antioxidant (NIH ODS)", "Cardiovascular system (NIH ODS)", "Skin (EFSA 2015)", "Immunity (NIH ODS)"], "contraindications": ["Warfarin therapy", "Before surgery"], "compatible_with": ["Vitamin C", "Selenium", "Vitamin A"], "incompatible_with": ["Warfarin (potentiates)", "Iron (simultaneous use)"], "note": "Mixed tocopherols are more effective than pure alpha-tocopherol alone. Discontinue 2 weeks before surgery.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2015"]}, {"id": 4, "name": "Vitamin K2", "alt": "Menaquinone (MK-7)", "category": "vitamin", "dose": "90–120 mcg/day", "upper_limit": "not established", "time": "With food (evening)", "time_tags": ["with food", "evening", "fat-soluble"], "indications": ["Prevention of vascular calcification (EFSA 2017)", "Osteoporosis (NIH ODS)", "Blood coagulation (EFSA 2017)", "Cardioprotection (NIH ODS)"], "contraindications": ["Warfarin (antagonism!)", "Hypocoagulation"], "compatible_with": ["Vitamin D3", "Calcium", "Magnesium"], "incompatible_with": ["Warfarin", "High-dose Aspirin"], "note": "MK-7 is the preferred form with a long half-life. When taking warfarin — only with doctor's approval.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2017"]}, {"id": 5, "name": "Vitamin C", "alt": "Ascorbic acid", "category": "vitamin", "dose": "75–90 mg/day; up to 1000 mg under stress", "upper_limit": "2000 mg/day", "time": "With food", "time_tags": ["with food", "morning", "water-soluble"], "indications": ["Immunity (NIH ODS)", "Antioxidant (EFSA 2013)", "Collagen synthesis (EFSA 2013)", "Iron absorption (NIH ODS)", "Common cold (NIH ODS)"], "contraindications": ["Kidney stones (oxalates)", "Hemochromatosis", "CKD"], "compatible_with": ["Iron (↑absorption 2–3×)", "Vitamin E", "Zinc"], "incompatible_with": ["Copper (megadoses reduce)", "B12 in megadoses"], "note": "Calcium ascorbate is gentler on the GI tract. Split high doses into 2 daily intakes.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2013"]}, {"id": 6, "name": "Vitamin B1", "alt": "Thiamine / Benfotiamine", "category": "vitamin", "dose": "1.1–1.2 mg/day", "upper_limit": "not established", "time": "With food", "time_tags": ["with food", "morning", "water-soluble"], "indications": ["Energy metabolism (EFSA 2014)", "Nervous system (NIH ODS)", "Diabetic neuropathy (NIH ODS)", "Alcohol rehabilitation (NIH ODS)"], "contraindications": ["Thiamine allergy (rare)"], "compatible_with": ["B-complex", "Magnesium", "Vitamin C"], "incompatible_with": ["Antacids (↓absorption)", "Alcohol (destroys thiamine)"], "note": "Benfotiamine is a fat-soluble form that better penetrates nerve tissue for diabetic neuropathy.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS"]}, {"id": 7, "name": "Vitamin B2", "alt": "Riboflavin", "category": "vitamin", "dose": "1.1–1.3 mg/day; migraine: 400 mg", "upper_limit": "not established", "time": "With food", "time_tags": ["with food", "water-soluble"], "indications": ["Energy metabolism (EFSA 2017)", "Migraine prevention (NIH ODS)", "Vision (NIH ODS)", "Skin (EFSA 2017)"], "contraindications": ["No strict contraindications"], "compatible_with": ["B-complex", "Zinc", "Iron"], "incompatible_with": ["Tetracyclines (↓efficacy)"], "note": "Bright yellow urine is normal. Light-sensitive — store in a dark container.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2017"]}, {"id": 8, "name": "Vitamin B3", "alt": "Niacin / Nicotinamide", "category": "vitamin", "dose": "14–16 mg NE/day; dyslipidemia: 500–2000 mg", "upper_limit": "35 mg/day (flush form)", "time": "With food", "time_tags": ["with food", "water-soluble"], "indications": ["Lipid profile (HDL↑, TG↓) (NIH ODS)", "Energy metabolism (EFSA 2014)", "Pellagra (NIH ODS)", "Cognitive function (NIH ODS)"], "contraindications": ["Peptic ulcer", "Liver disease", "Gout", "Diabetes (high doses)"], "compatible_with": ["B-complex", "Chromium", "Resveratrol"], "incompatible_with": ["Statins (↑myopathy risk)"], "note": "Nicotinamide does not cause flushing. Flush niacin for lipids should only be used under medical supervision.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2014"]}, {"id": 9, "name": "Vitamin B5", "alt": "Pantothenic acid", "category": "vitamin", "dose": "5 mg/day", "upper_limit": "not established", "time": "With food", "time_tags": ["with food", "water-soluble"], "indications": ["Adrenal function / anti-stress (NIH ODS)", "Energy metabolism (EFSA 2014)", "CoA synthesis (EFSA 2014)", "Acne / skin (NIH ODS)"], "contraindications": ["No strict contraindications"], "compatible_with": ["B-complex", "Vitamin C", "Biotin"], "incompatible_with": ["Antibiotics (↓gut flora synthesis)"], "note": "Pantethine is the active form. Panthenol is widely used topically.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2014"]}, {"id": 10, "name": "Vitamin B6", "alt": "Pyridoxine / P-5-P", "category": "vitamin", "dose": "1.3–1.7 mg/day", "upper_limit": "100 mg/day", "time": "With food", "time_tags": ["with food", "morning", "water-soluble"], "indications": ["PMS (NIH ODS)", "Morning sickness in pregnancy (NIH ODS)", "Nervous system (EFSA 2016)", "Anemia (NIH ODS)", "Homocysteine (NIH ODS)"], "contraindications": ["Neuropathy with megadoses (>100 mg/day)", "Levodopa"], "compatible_with": ["Magnesium", "B12", "Folate", "Zinc"], "incompatible_with": ["Isoniazid (depletes B6)", "Oral contraceptives (lower levels)"], "note": "P-5-P (pyridoxal-5-phosphate) is the active coenzyme form, preferred with impaired liver metabolism.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2016"]}, {"id": 11, "name": "Vitamin B7", "alt": "Biotin", "category": "vitamin", "dose": "30–35 mcg/day", "upper_limit": "not established", "time": "With food", "time_tags": ["with food", "morning", "water-soluble"], "indications": ["Hair and nails (NIH ODS)", "Energy metabolism (EFSA 2014)", "Gluconeogenesis (NIH ODS)", "Pregnancy (NIH ODS)"], "contraindications": ["Falsifies lab tests (TSH, troponin) — stop 3 days before testing!"], "compatible_with": ["B-complex", "Zinc", "Iron"], "incompatible_with": ["Raw egg white (avidin blocks biotin)", "Antibiotics"], "note": "Megadoses 5–10 mg are marketed for hair, but the main risk is false thyroid lab results.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2014"]}, {"id": 12, "name": "Vitamin B9", "alt": "Folic acid / 5-MTHF (Methylfolate)", "category": "vitamin", "dose": "400 mcg/day; pregnant women: 600 mcg", "upper_limit": "1000 mcg/day (synthetic)", "time": "With food", "time_tags": ["with food", "morning", "water-soluble"], "indications": ["Pregnancy — NTD prevention (NIH ODS)", "Homocysteine reduction (EFSA 2014)", "Megaloblastic anemia (NIH ODS)", "Depression (NIH ODS)"], "contraindications": ["Masks B12 deficiency", "MTHFR mutation → use methylfolate", "Active cancer (caution)"], "compatible_with": ["B12", "B6", "5-MTHF (methylfolate)"], "incompatible_with": ["Methotrexate (antagonist)", "Antiepileptics", "Sulfonamides"], "note": "With MTHFR polymorphism, synthetic folic acid is poorly utilized — L-methylfolate (5-MTHF) is preferred.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2014"]}, {"id": 13, "name": "Vitamin B12", "alt": "Cobalamin / Methylcobalamin", "category": "vitamin", "dose": "2.4 mcg/day; therapeutic 500–1000 mcg", "upper_limit": "not established", "time": "On empty stomach", "time_tags": ["on empty stomach", "morning", "water-soluble"], "indications": ["Nervous system (EFSA 2015)", "Megaloblastic anemia (NIH ODS)", "Homocysteine (NIH ODS)", "Vegans (NIH ODS)", "Elderly (NIH ODS)"], "contraindications": ["Cobalamin allergy (rare)"], "compatible_with": ["Folate", "B6", "Iron"], "incompatible_with": ["PPIs / antacids (↓absorption)", "Metformin (depletes B12)", "Chloramphenicol"], "note": "Methylcobalamin is the active form. With malabsorption — sublingual or intramuscular route.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2015"]}, {"id": 14, "name": "Inositol (B8)", "alt": "Myo-inositol / D-chiro-inositol", "category": "vitamin", "dose": "2–4 g/day (PCOS: up to 4 g)", "upper_limit": "not established", "time": "With food", "time_tags": ["with food", "water-soluble"], "indications": ["PCOS (NIH ODS)", "Insulin resistance (NIH ODS)", "Anxiety (NIH ODS)", "OCD (NIH ODS)", "Fertility (NIH ODS)"], "contraindications": ["Bipolar disorder (caution)"], "compatible_with": ["Magnesium", "Folate", "Omega-3", "Chromium"], "incompatible_with": ["Lithium (may reduce effect)"], "note": "Myo:D-chiro ratio = 40:1 is optimal for PCOS. Powder form offers best bioavailability.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}, {"id": 15, "name": "Calcium", "alt": "Citrate / Carbonate", "category": "mineral", "dose": "1000–1200 mg/day (food + supplements combined)", "upper_limit": "2500 mg/day", "time": "With food (evening)", "time_tags": ["with food", "evening"], "indications": ["Bones and teeth (EFSA 2015)", "Osteoporosis (NIH ODS)", "Muscle cramps (NIH ODS)", "Blood pressure (NIH ODS)", "Pregnancy (NIH ODS)"], "contraindications": ["Hypercalcemia", "Kidney stones", "Arrhythmias"], "compatible_with": ["Vitamin D3", "K2", "Magnesium", "Boron"], "incompatible_with": ["Iron (space 2h apart)", "Zinc", "Tetracyclines", "Bisphosphonates (space 2h apart)"], "note": "Calcium citrate is better with low stomach acidity. No more than 500–600 mg per dose.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2015"]}, {"id": 16, "name": "Magnesium", "alt": "Glycinate / Malate / Threonate / Taurate", "category": "mineral", "dose": "310–420 mg/day", "upper_limit": "350 mg/day (from supplements)", "time": "Evening", "time_tags": ["evening", "with food"], "indications": ["Sleep (NIH ODS)", "Anxiety (NIH ODS)", "Migraine (NIH ODS)", "Muscle cramps (EFSA 2015)", "Heart rhythm (NIH ODS)", "Insulin resistance (NIH ODS)"], "contraindications": ["Severe CKD", "Bradycardia", "Myasthenia gravis"], "compatible_with": ["Vitamin D3", "B6", "Calcium", "K2", "Taurine"], "incompatible_with": ["Antibiotics (space 2h apart)", "Bisphosphonates"], "note": "Glycinate — sleep/nerves; malate — energy; threonate — brain (crosses BBB); oxide — laxative effect.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2015"]}, {"id": 17, "name": "Zinc", "alt": "Picolinate / Bisglycinate", "category": "mineral", "dose": "8–11 mg/day; therapeutic 15–30 mg", "upper_limit": "40 mg/day", "time": "With food", "time_tags": ["with food"], "indications": ["Immunity (NIH ODS)", "Acne / skin (NIH ODS)", "Wound healing (EFSA 2014)", "Testosterone (NIH ODS)", "Reproductive health (NIH ODS)"], "contraindications": ["Long-term use >40 mg → copper deficiency"], "compatible_with": ["Vitamin C", "Copper (10:1 ratio)", "B6"], "incompatible_with": ["Iron (competition)", "Calcium", "Tetracyclines / fluoroquinolones (space 2h apart)"], "note": "Picolinate has the best absorption. Take with food to reduce nausea. Add 1 mg copper per 10 mg zinc.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2014"]}, {"id": 18, "name": "Iron", "alt": "Bisglycinate / Ferrous fumarate", "category": "mineral", "dose": "8–18 mg/day; therapeutic: 100–200 mg", "upper_limit": "45 mg/day", "time": "On empty stomach", "time_tags": ["on empty stomach", "morning"], "indications": ["Iron deficiency anemia (NIH ODS)", "Fatigue (EFSA 2015)", "Cognitive function (NIH ODS)", "Pregnancy (NIH ODS)", "Athletes (NIH ODS)"], "contraindications": ["Hemochromatosis", "Thalassemia", "Acute infections"], "compatible_with": ["Vitamin C (↑absorption 2–3×)", "B12", "Folate"], "incompatible_with": ["Calcium (space 2h apart)", "Tea/coffee (tannins)", "Antacids", "Tetracyclines"], "note": "Bisglycinate causes less constipation and nausea. Monitor ferritin, not just hemoglobin.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2015"]}, {"id": 19, "name": "Copper", "alt": "Gluconate / Bisglycinate", "category": "mineral", "dose": "0.9 mg/day", "upper_limit": "10 mg/day", "time": "With food", "time_tags": ["with food"], "indications": ["Connective tissue (EFSA 2015)", "Immunity (NIH ODS)", "Nervous system (NIH ODS)", "Antioxidant — SOD (EFSA 2015)", "Hematopoiesis (NIH ODS)"], "contraindications": ["Wilson's disease", "Liver cirrhosis"], "compatible_with": ["Zinc (balance)", "Vitamin C", "Iron"], "incompatible_with": ["High-dose zinc (displaces copper)", "Megadoses of Vitamin C"], "note": "1 mg copper per 10–15 mg zinc to maintain balance. Copper deficiency from excess zinc is a real risk.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2015"]}, {"id": 20, "name": "Selenium", "alt": "Selenomethionine / Selenate", "category": "mineral", "dose": "55–70 mcg/day", "upper_limit": "400 mcg/day", "time": "With food", "time_tags": ["with food", "morning"], "indications": ["Thyroid gland (EFSA 2014)", "Hashimoto's thyroiditis — ↓antibodies (NIH ODS)", "Antioxidant (EFSA 2014)", "Immunity (NIH ODS)", "Male fertility (NIH ODS)"], "contraindications": ["Selenosis from overdose", "Oncology (caution)"], "compatible_with": ["Vitamin E", "Zinc", "Iodine", "Vitamin C"], "incompatible_with": ["Megadoses of Vitamin C (↓absorption)"], "note": "Selenomethionine has the best absorption. 2 Brazil nuts ≈ 200 mcg — daily intake creates overdose risk.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2014"]}, {"id": 21, "name": "Iodine", "alt": "Potassium iodide", "category": "mineral", "dose": "150 mcg/day; pregnant women: 220–250 mcg", "upper_limit": "1100 mcg/day", "time": "With food", "time_tags": ["with food"], "indications": ["Thyroid hormone synthesis (EFSA 2014)", "Mental development (NIH ODS)", "Pregnancy (NIH ODS)"], "contraindications": ["Hashimoto's — CAUTION (may worsen AIT)", "Hyperthyroidism", "Graves' disease"], "compatible_with": ["Selenium", "Tyrosine", "Iron"], "incompatible_with": ["Thyreostatics", "Lithium", "Amiodarone"], "note": "In Hashimoto's — only under control of TSH, anti-TPO and anti-TG. Excess iodine can aggravate AIT.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO NRV", "NIH ODS", "EFSA 2014"]}, {"id": 22, "name": "Chromium", "alt": "Picolinate / Nicotinate", "category": "mineral", "dose": "25–35 mcg/day; therapeutic 200–1000 mcg", "upper_limit": "not strictly established", "time": "With food (morning)", "time_tags": ["with food"], "indications": ["Insulin resistance (NIH ODS)", "Type 2 diabetes (NIH ODS)", "Carbohydrate cravings (NIH ODS)", "Weight normalization (NIH ODS)"], "contraindications": ["CKD", "Psychotic disorders (caution)"], "compatible_with": ["Inositol", "Magnesium", "B3", "Zinc"], "incompatible_with": ["Antacids / PPIs (↓absorption)"], "note": "Chromium picolinate has the strongest evidence base. Take with the first meal of the day.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2014"]}, {"id": 23, "name": "Manganese", "alt": "Mn chelate / Mn ascorbate", "category": "mineral", "dose": "1.8–2.3 mg/day", "upper_limit": "11 mg/day", "time": "With food", "time_tags": ["with food"], "indications": ["Bones and cartilage (EFSA 2013)", "Antioxidant — mitochondrial SOD (NIH ODS)", "Carbohydrate metabolism (EFSA 2013)", "Blood clotting (NIH ODS)"], "contraindications": ["Neurotoxicity with chronic excess", "Liver disease"], "compatible_with": ["Calcium", "Magnesium", "Vitamin K"], "incompatible_with": ["Iron (transport competition)", "High calcium intake"], "note": "Usually sufficient from food. Supplement only with lab-confirmed deficiency.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2013"]}, {"id": 41, "name": "Phosphorus", "alt": "Phosphates (P)", "category": "mineral", "dose": "700 mg/day (adults)", "upper_limit": "4000 mg/day", "time": "With food", "time_tags": ["with food"], "indications": ["Bone and dental health (NIH ODS)", "Energy metabolism — ATP (EFSA 2015)", "Nucleic acid synthesis — DNA/RNA (NIH ODS)", "Acid-base balance (EFSA 2015)", "Cell membrane function (NIH ODS)"], "contraindications": ["CKD (phosphorus retention)", "Hyperphosphatemia", "Hypocalcemia"], "compatible_with": ["Calcium (Ca:P ratio = 1:1–2:1)", "Vitamin D3", "Magnesium"], "incompatible_with": ["Antacids (Al/Mg — bind phosphorus)", "Excess calcium (↓P absorption)"], "note": "Deficiency is rare — phosphorus is found in virtually all foods. Excess in CKD is dangerous as it accelerates vascular calcification.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2015"]}, {"id": 42, "name": "Potassium", "alt": "Potassium chloride / gluconate (K)", "category": "mineral", "dose": "2600–3400 mg/day (adequate intake)", "upper_limit": "not established for dietary potassium; supplements — use with caution", "time": "With food", "time_tags": ["with food"], "indications": ["Heart rhythm and cardiac function (NIH ODS)", "Blood pressure reduction (EFSA 2016)", "Muscle function and cramps (NIH ODS)", "Nerve conduction (EFSA 2016)", "Acid-base balance (NIH ODS)"], "contraindications": ["Hyperkalemia (dangerous for the heart!)", "CKD", "Potassium-sparing diuretics", "ACE inhibitors / ARBs (↑K)"], "compatible_with": ["Magnesium (shared role in muscles)", "Sodium (balance)", "Vitamin B6"], "incompatible_with": ["Potassium-sparing diuretics (spironolactone, amiloride)", "ACE inhibitors (captopril, etc.)", "NSAIDs (↓K excretion)"], "note": "Best source is food (bananas, avocado, potatoes, legumes). Potassium supplements >99 mg should only be taken under medical supervision with electrolyte monitoring.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2016"]}, {"id": 43, "name": "Sodium", "alt": "Sodium chloride (NaCl)", "category": "mineral", "dose": "1500 mg/day (adequate); limit <2300 mg/day", "upper_limit": "2300 mg/day (WHO: <2000 mg)", "time": "With food", "time_tags": ["with food"], "indications": ["Fluid and electrolyte balance (NIH ODS)", "Neuromuscular transmission (EFSA 2019)", "Rehydration during physical exertion (NIH ODS)", "Blood osmotic pressure (EFSA 2019)"], "contraindications": ["Arterial hypertension (restrict)", "Heart failure", "Edema", "CKD", "Liver cirrhosis"], "compatible_with": ["Potassium (counterbalance — DASH diet)", "Water (adequate hydration)"], "incompatible_with": ["Excess sodium with hypertension (↑BP)", "Corticosteroids (sodium and water retention)"], "note": "Most people already consume too much sodium from processed foods. Sodium supplements are needed only for athletes during prolonged exertion with heavy sweating.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2019", "WHO"]}, {"id": 44, "name": "Sulfur", "alt": "Sulfur / MSM (Methylsulfonylmethane)", "category": "mineral", "dose": "800–1000 mg/day (MSM: 1500–6000 mg in studies)", "upper_limit": "not officially established", "time": "With food", "time_tags": ["with food"], "indications": ["Collagen and keratin synthesis — hair, nails, skin (NIH ODS)", "Joints and cartilage — MSM (NIH ODS)", "Detoxification — glutathione synthesis (NIH ODS)", "Anti-inflammatory effect — MSM (NIH ODS)", "Amino acid synthesis: cysteine, methionine, taurine (EFSA)"], "contraindications": ["Allergy to sulfur-containing compounds (rare)", "Pregnancy (high-dose MSM — insufficient data)"], "compatible_with": ["Vitamin C (↑collagen synthesis)", "NAC", "Glutathione", "Biotin"], "incompatible_with": ["Anticoagulants (MSM may potentiate — caution)", "Iron supplements (space apart)"], "note": "MSM is the most studied sulfur form for joints and inflammation. Natural sources: eggs, meat, onions, garlic, broccoli. No official RDA — needs are covered by dietary protein.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}, {"id": 45, "name": "Chloride", "alt": "Chloride (Cl⁻)", "category": "mineral", "dose": "2300 mg/day (adequate intake)", "upper_limit": "3600 mg/day", "time": "With food", "time_tags": ["with food"], "indications": ["Acid-base balance (EFSA 2019)", "Gastric hydrochloric acid production (NIH ODS)", "Fluid and electrolyte balance (EFSA 2019)", "Osmotic pressure (NIH ODS)"], "contraindications": ["Hyperchloremia", "Metabolic acidosis", "CKD"], "compatible_with": ["Sodium (consumed together as NaCl)", "Potassium (electrolyte balance)"], "incompatible_with": ["Excess NaCl with hypertension and edema"], "note": "Deficiency is extremely rare — chloride is consumed with table salt. Standalone chloride supplements are practically not used. Important for normal digestion through HCl synthesis in the stomach.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2019"]}, {"id": 46, "name": "Fluoride", "alt": "Fluoride (F⁻)", "category": "mineral", "dose": "3–4 mg/day (adults)", "upper_limit": "10 mg/day", "time": "With food", "time_tags": ["with food"], "indications": ["Dental caries prevention (EFSA 2013)", "Tooth enamel mineralization (NIH ODS)", "Bone strength (NIH ODS)", "Osteoporosis prevention (moderate doses) (NIH ODS)"], "contraindications": ["Fluorosis (excess fluoride → dental spots and brittle bones)", "Children under 6 — do not swallow fluoride toothpaste", "Kidney failure (accumulation)"], "compatible_with": ["Calcium (joint bone mineralization)", "Vitamin D3"], "incompatible_with": ["Calcium supplements (↓fluoride absorption — space apart)", "Aluminum antacids", "Milk (↓bioavailability)"], "note": "Main sources are fluoridated water and toothpaste. Systemic fluoride supplements are indicated only with confirmed deficiency or by dentist prescription. Therapeutic window is narrow — overdose is a real risk.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2013"]}, {"id": 24, "name": "Omega-3", "alt": "EPA / DHA — fish oil", "category": "fatty_acid", "dose": "250–500 mg EPA+DHA/day; cardio: 1–4 g", "upper_limit": "3 g/day (FDA, from supplements)", "time": "With food", "time_tags": ["with food", "evening", "fat-soluble"], "indications": ["Cardiovascular system (NIH ODS)", "Inflammation (EFSA 2012)", "Brain and cognition (NIH ODS)", "Depression (NIH ODS)", "Triglycerides (NIH ODS)", "Pregnancy — DHA (EFSA 2012)"], "contraindications": ["Anticoagulants (potentiation)", "Surgery — stop 1 week before", "Fish allergy"], "compatible_with": ["Vitamin E (lipid protection)", "Vitamin D3", "CoQ10", "Curcumin"], "incompatible_with": ["Warfarin (↑effect)", "Ginkgo biloba (↑bleeding)", "High-dose Aspirin"], "note": "TG form has ~70% better absorption than ethyl esters. Refrigerate; check for rancidity.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["WHO", "NIH ODS", "EFSA 2012", "FDA"]}, {"id": 25, "name": "Omega-6 / GLA", "alt": "Evening primrose / Borage oil", "category": "fatty_acid", "dose": "500–3000 mg GLA/day (by indication)", "upper_limit": "not established", "time": "With food", "time_tags": ["with food", "fat-soluble"], "indications": ["PMS and mastodynia (NIH ODS)", "Atopic eczema (NIH ODS)", "Diabetic neuropathy (NIH ODS)", "Rheumatoid arthritis (NIH ODS)"], "contraindications": ["Epilepsy (lowers threshold, caution)", "Anticoagulants"], "compatible_with": ["Vitamin E", "Zinc", "B6"], "incompatible_with": ["Excess Ω6 without Ω3 → pro-inflammatory imbalance"], "note": "Western diet already contains excess Ω6. Add GLA only for specific clinical indications.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS"]}, {"id": 26, "name": "Coenzyme Q10", "alt": "Ubiquinol (reduced) / Ubiquinone", "category": "supplement", "dose": "100–200 mg/day; with statins: 200–300 mg", "upper_limit": "not established", "time": "With food (morning)", "time_tags": ["with food", "morning", "fat-soluble"], "indications": ["Heart failure (NIH ODS)", "Statin-induced myopathy (NIH ODS)", "Fatigue (NIH ODS)", "Male fertility (NIH ODS)", "Migraine (NIH ODS)"], "contraindications": ["Warfarin (monitor INR)", "Insulin (monitor glucose)"], "compatible_with": ["Omega-3", "Vitamin E", "Piperine (↑bioavailability)", "Magnesium"], "incompatible_with": ["Warfarin (may ↓INR)", "Some chemotherapy agents"], "note": "Ubiquinol (QH) is significantly better absorbed in people over 40. Always take with fatty food.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 27, "name": "Melatonin", "alt": "N-acetyl-5-methoxytryptamine", "category": "supplement", "dose": "0.5–1 mg (min effective dose); up to 5 mg", "upper_limit": "not established", "time": "Evening, 30 min before sleep", "time_tags": ["evening", "on empty stomach"], "indications": ["Sleep onset disorders (NIH ODS)", "Jet lag (NIH ODS)", "Shift work (NIH ODS)", "Antioxidant (NIH ODS)"], "contraindications": ["Autoimmune diseases", "Pregnancy", "Children < 2 years without indication"], "compatible_with": ["Magnesium glycinate", "L-theanine", "Ashwagandha"], "incompatible_with": ["Anticoagulants", "Immunosuppressants", "Alcohol"], "note": "Start with 0.5 mg — not 5–10 mg. Does not cause dependency or suppress endogenous synthesis.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA 2010"]}, {"id": 28, "name": "Probiotics", "alt": "Lactobacillus / Bifidobacterium spp.", "category": "supplement", "dose": "1–50 billion CFU/day (strain-dependent)", "upper_limit": "not established", "time": "On empty stomach (30 min before food)", "time_tags": ["on empty stomach", "morning"], "indications": ["Dysbiosis (NIH ODS)", "AAD — antibiotic-associated diarrhea (NIH ODS)", "IBS (NIH ODS)", "Immunity (NIH ODS)", "Vaginal microbiota (NIH ODS)"], "contraindications": ["Severe primary immunodeficiency", "Sepsis", "Early post-transplant period"], "compatible_with": ["Prebiotics (FOS, GOS, inulin)", "Zinc", "Vitamin D3", "L-glutamine"], "incompatible_with": ["Antibiotics (take 2–3h apart)", "Immunosuppressants"], "note": "L. rhamnosus GG has the strongest evidence base. Different strains have fundamentally different effects.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "WHO", "UpToDate"]}, {"id": 29, "name": "Magnesium L-threonate", "alt": "Magtein / Mag-T (brain form)", "category": "supplement", "dose": "1000–2000 mg product (≈144–288 mg Mg²⁺)", "upper_limit": "not established separately", "time": "Evening", "time_tags": ["evening"], "indications": ["Cognitive function and memory (NIH ODS)", "Anxiety (NIH ODS)", "Neuroprotection (NIH ODS)", "ADHD (NIH ODS)"], "contraindications": ["Severe CKD", "Sum with other Mg forms to stay within total dose"], "compatible_with": ["Omega-3 DHA", "Zinc", "Ashwagandha", "B6"], "incompatible_with": ["Mg overdose when combined with other magnesium forms"], "note": "Only Mg form with confirmed blood-brain barrier penetration in human studies. Brain-specific application.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "MIT research"]}, {"id": 30, "name": "Ashwagandha", "alt": "Withania somnifera / KSM-66 / Sensoril", "category": "supplement", "dose": "300–600 mg/day extract (≥5% withanolides)", "upper_limit": "not established", "time": "With food (evening)", "time_tags": ["with food", "evening"], "indications": ["Stress / cortisol (NIH ODS)", "Anxiety (NIH ODS)", "Testosterone (NIH ODS)", "Thyroid function (NIH ODS)", "Endurance (NIH ODS)", "Sleep (NIH ODS)"], "contraindications": ["Pregnancy (may cause miscarriage)", "Hyperthyroidism", "Autoimmune diseases"], "compatible_with": ["Magnesium", "Melatonin", "Rhodiola", "L-theanine"], "incompatible_with": ["Sedatives (potentiation)", "Immunosuppressants", "Thyroid hormones (monitor)"], "note": "KSM-66 and Sensoril are standardized extracts with RCT evidence. 8–12 week cycles with 4-week break.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 31, "name": "Curcumin", "alt": "BCM-95 / Longvida / Meriva / Theracurmin", "category": "supplement", "dose": "500–1000 mg/day standardized extract", "upper_limit": "not established", "time": "With food", "time_tags": ["with food", "fat-soluble"], "indications": ["Chronic inflammation (NIH ODS)", "Joints — osteoarthritis (NIH ODS)", "Antioxidant (NIH ODS)", "Cognition (NIH ODS)", "Metabolic syndrome (NIH ODS)", "IBD (NIH ODS)"], "contraindications": ["Gallstones", "Anticoagulants", "Pregnancy (high doses)"], "compatible_with": ["Piperine (↑bioavailability up to 2000%)", "Omega-3", "Boswellia (synergy)"], "incompatible_with": ["Warfarin (↑anticoagulation)", "Iron supplements (↓absorption)", "Some chemotherapy agents"], "note": "Bioavailability is negligible without enhancers. Phospholipid complexes (Meriva) or piperine are preferred.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 32, "name": "Berberine", "alt": "Berberis aristata / AMPK activator", "category": "supplement", "dose": "500 mg × 2–3 times/day with food", "upper_limit": "not established", "time": "Strictly with food!", "time_tags": ["with food"], "indications": ["Type 2 diabetes (NIH ODS)", "PCOS (NIH ODS)", "Dyslipidemia — ↓LDL (NIH ODS)", "Gut microbiota (NIH ODS)", "Insulin resistance (NIH ODS)"], "contraindications": ["Pregnancy — DANGEROUS (uterotonic effect!)", "Hypoglycemia", "Neonatal jaundice"], "compatible_with": ["Inositol", "Chromium", "Alpha-lipoic acid"], "incompatible_with": ["Metformin (↑hypoglycemia risk)", "Warfarin", "Cyclosporine", "CYP3A4 substrates"], "note": "Efficacy comparable to metformin in RCTs. Strictly with food — causes nausea on empty stomach. Inhibits CYP450.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 33, "name": "Alpha-lipoic acid", "alt": "ALA / R-ALA (active form)", "category": "supplement", "dose": "300–600 mg/day", "upper_limit": "not established", "time": "On empty stomach", "time_tags": ["on empty stomach"], "indications": ["Diabetic neuropathy (NIH ODS)", "Universal antioxidant (NIH ODS)", "Insulin resistance (NIH ODS)", "Detoxification (NIH ODS)", "Weight loss (NIH ODS)"], "contraindications": ["Thiamine (B1) deficiency — replenish first", "Hypoglycemia", "Pregnancy"], "compatible_with": ["Vitamin C", "Vitamin E", "CoQ10", "Thiamine (B1)"], "incompatible_with": ["Chemotherapy (antioxidants — debated)", "Thyroid hormones (space 2h apart)"], "note": "R-ALA is the biologically active form. Take on empty stomach 30 min before meals for maximum absorption.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 34, "name": "NAC", "alt": "N-acetylcysteine — glutathione precursor", "category": "supplement", "dose": "600–1800 mg/day", "upper_limit": "not established", "time": "On empty stomach", "time_tags": ["on empty stomach", "morning"], "indications": ["Glutathione synthesis / detox (NIH ODS)", "Liver protection (NIH ODS)", "Mucolytic (NIH ODS)", "PCOS (NIH ODS)", "Anxiety / OCD (NIH ODS)"], "contraindications": ["Asthma (possible bronchospasm)", "Pregnancy without indication"], "compatible_with": ["Vitamin C", "Selenium", "ALA", "Glycine (↑GSH synthesis)"], "incompatible_with": ["Nitroglycerin (sharp ↓BP)", "Activated charcoal (adsorbs NAC)"], "note": "On empty stomach — maximum glutathione synthesis. Sulfur smell of capsules and urine is normal.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 35, "name": "5-HTP", "alt": "5-hydroxytryptophan / Griffonia simplicifolia", "category": "supplement", "dose": "50–300 mg/day (start with 50 mg!)", "upper_limit": "not established", "time": "Evening on empty stomach", "time_tags": ["evening", "on empty stomach"], "indications": ["Mild depression (NIH ODS)", "Anxiety (NIH ODS)", "Sleep disorders (NIH ODS)", "Carbohydrate cravings (NIH ODS)", "Migraine (NIH ODS)"], "contraindications": ["SSRIs / MAOIs — SEROTONIN SYNDROME (life-threatening!)", "Pregnancy", "Parkinson's disease"], "compatible_with": ["Vitamin B6 (cofactor)", "Magnesium", "EGCG"], "incompatible_with": ["SSRIs (fluoxetine, sertraline, etc.) — CONTRAINDICATED", "MAOIs", "Tramadol", "Triptans"], "note": "Start strictly with 50 mg. Washout before switching to SSRIs — minimum 2 weeks. Never combine without doctor.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 36, "name": "Rhodiola rosea", "alt": "Rhodiola rosea / SHR-5 (standardized extract)", "category": "supplement", "dose": "200–600 mg/day (3% rosavins + 1% salidroside)", "upper_limit": "not established", "time": "Morning on empty stomach (strictly before 2 PM!)", "time_tags": ["morning", "on empty stomach"], "indications": ["Adaptogen / stress (NIH ODS)", "Chronic fatigue (NIH ODS)", "Endurance (NIH ODS)", "Mild depression (NIH ODS)", "Cognition (NIH ODS)"], "contraindications": ["Bipolar disorder (mania risk)", "Manic phase", "Pregnancy"], "compatible_with": ["Ashwagandha", "L-theanine", "B-complex", "CoQ10"], "incompatible_with": ["SSRIs (caution)", "Antidiabetics (↓glucose)", "Anticoagulants"], "note": "STRICTLY before 2 PM — pronounced stimulating effect disrupts sleep. 6–8 week cycles with a break.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA", "UpToDate"]}, {"id": 37, "name": "L-theanine", "alt": "Theanine from green tea", "category": "amino_acid", "dose": "100–400 mg/day", "upper_limit": "not established", "time": "With food (morning)", "time_tags": ["with food", "morning"], "indications": ["Anxiety without sedation (NIH ODS)", "Focus + caffeine synergy (NIH ODS)", "Sleep quality (NIH ODS)", "Cognitive function (NIH ODS)"], "contraindications": ["Antihypertensives (caution)", "Pregnancy (insufficient data)"], "compatible_with": ["Caffeine (2:1 theanine:caffeine)", "Magnesium", "Melatonin (for sleep)", "Ashwagandha"], "incompatible_with": ["Antihypertensives at low blood pressure"], "note": "Enhances alpha EEG waves — relaxation without drowsiness. Optimal stack: 200 mg theanine + 100 mg caffeine.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 38, "name": "Creatine", "alt": "Creatine monohydrate", "category": "amino_acid", "dose": "3–5 g/day; loading phase: 20 g × 5 days", "upper_limit": "not established", "time": "With food (post-workout)", "time_tags": ["with food", "post-workout"], "indications": ["Muscle strength and mass (NIH ODS)", "Endurance (NIH ODS)", "Cognitive function (NIH ODS)", "Neuroprotection — research (NIH ODS)", "Depression — research (NIH ODS)"], "contraindications": ["CKD (monitor creatinine)", "Severe dehydration"], "compatible_with": ["Carbohydrates (↑muscle transport)", "Beta-alanine", "Magnesium", "Protein"], "incompatible_with": ["NSAIDs long-term (kidney burden)"], "note": "Monohydrate is the most studied and economical form. Loading phase is optional. Drink 2.5–3 L water/day.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate", "ISSN"]}, {"id": 39, "name": "L-Glutamine", "alt": "Conditionally essential amino acid", "category": "amino_acid", "dose": "5–10 g/day; GI: 5 g × 3 times/day", "upper_limit": "not established", "time": "On empty stomach", "time_tags": ["on empty stomach", "morning"], "indications": ["Leaky gut syndrome (NIH ODS)", "Immunity (NIH ODS)", "Muscle recovery (NIH ODS)", "Alcohol/sugar cravings (NIH ODS)"], "contraindications": ["Oncology (without doctor's consent)", "CKD", "Cirrhosis (ammonia buildup)"], "compatible_with": ["Zinc", "Probiotics", "Vitamin D3", "B5"], "incompatible_with": ["Heat destroys glutamine — use room temperature water only"], "note": "Conditionally essential during stress and exertion. Dissolve powder in room temperature water, do not heat.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 40, "name": "Collagen", "alt": "Hydrolysate / peptides type I, II, III", "category": "amino_acid", "dose": "5–15 g/day hydrolyzed peptides", "upper_limit": "not established", "time": "On empty stomach (morning)", "time_tags": ["on empty stomach", "morning"], "indications": ["Joints and cartilage — type II (NIH ODS)", "Skin — elasticity, type I (NIH ODS)", "Gut health (NIH ODS)", "Bones (NIH ODS)", "Muscle mass (NIH ODS)"], "contraindications": ["Allergy to source (fish / beef / poultry)", "Phenylketonuria"], "compatible_with": ["Vitamin C (collagen synthesis cofactor!)", "L-lysine", "Hyaluronic acid", "Zinc", "Silicon"], "incompatible_with": ["No significant drug interactions established"], "note": "Marine collagen (type I) has high peptide bioavailability. Take on empty stomach with Vitamin C.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "UpToDate"]}, {"id": 47, "name": "Lactase", "alt": "Lactase / β-galactosidase", "category": "enzyme", "dose": "1000–9000 FCC LU, 15 min before dairy", "upper_limit": "not established", "time": "Before food (15 min prior)", "time_tags": ["before food"], "indications": ["Lactase deficiency (NIH ODS)", "Lactose intolerance — bloating, diarrhea (NIH ODS)", "IBS with lactose trigger (NIH ODS)"], "contraindications": ["Allergy to fungal enzymes (Aspergillus)", "Galactosemia"], "compatible_with": ["Probiotics (Lactobacillus)", "Zinc", "Calcium"], "incompatible_with": ["No significant drug interactions"], "note": "Take immediately before or with dairy products. Drops are more convenient — add to milk 24h before drinking.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}, {"id": 48, "name": "Lipase", "alt": "Lipase / pancreatic lipase", "category": "enzyme", "dose": "10,000–25,000 FIP units with each meal", "upper_limit": "not established", "time": "With food (at the start of meal)", "time_tags": ["with food"], "indications": ["Pancreatic exocrine insufficiency (NIH ODS)", "Fat malabsorption — steatorrhea (NIH ODS)", "Cystic fibrosis (NIH ODS)", "Chronic pancreatitis (NIH ODS)"], "contraindications": ["Acute pancreatitis", "Pork allergy (enzyme source)", "Gout (high doses ↑uric acid)"], "compatible_with": ["Amylase", "Proteases", "Bile acids (↑efficacy)"], "incompatible_with": ["Antacids (↓activity at neutral pH)", "PPIs (caution)"], "note": "Take at the beginning of a meal, not after. Pancreatin (lipase + amylase + protease complex) is the most physiological option.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}, {"id": 49, "name": "Amylase", "alt": "Amylase / pancreatic amylase", "category": "enzyme", "dose": "As part of pancreatin: 25,000–80,000 units", "upper_limit": "not established", "time": "With food (at the start of meal)", "time_tags": ["with food"], "indications": ["Carbohydrate digestion impairment (NIH ODS)", "Bloating and gas after starchy foods (NIH ODS)", "Pancreatic insufficiency (NIH ODS)"], "contraindications": ["Acute pancreatitis", "Allergy to enzyme preparations"], "compatible_with": ["Lipase", "Proteases", "Probiotics"], "incompatible_with": ["Antacids (alkaline pH reduces activity)"], "note": "Usually part of pancreatin together with lipase and proteases. Isolated amylase supplementation is less studied.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}, {"id": 50, "name": "Proteases", "alt": "Trypsin / Chymotrypsin / Bromelain complex", "category": "enzyme", "dose": "Systemic: 100,000–400,000 units/day; digestive: as part of pancreatin", "upper_limit": "not established", "time": "On empty stomach (systemic) / with food (digestive)", "time_tags": ["on empty stomach", "with food"], "indications": ["Protein digestion impairment (NIH ODS)", "Systemic anti-inflammatory effect (NIH ODS)", "Post-surgical edema and inflammation (NIH ODS)", "Thrombosis — adjunctive (NIH ODS)", "Pancreatic insufficiency (NIH ODS)"], "contraindications": ["Anticoagulants (potentiation!)", "Before surgery (stop 2 weeks prior)", "Peptic ulcer (systemic use)", "Coagulation disorders"], "compatible_with": ["Lipase", "Amylase", "Rutin (↑anti-inflammatory)", "Bromelain"], "incompatible_with": ["Warfarin (↑anticoagulation)", "High-dose Aspirin", "Antibiotics (space 2h apart)"], "note": "Systemic use (empty stomach) — anti-inflammatory and anti-edema effect. Digestive use (with food) — supports protein digestion.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}, {"id": 51, "name": "Alpha-galactosidase", "alt": "Alpha-galactosidase / Beano", "category": "enzyme", "dose": "150–300 GalU, 15 min before legumes / cruciferous vegetables", "upper_limit": "not established", "time": "Before food (15 min prior)", "time_tags": ["before food"], "indications": ["Gas from legumes (NIH ODS)", "Bloating from cruciferous vegetables (NIH ODS)", "Oligosaccharide intolerance (FODMAP) (NIH ODS)"], "contraindications": ["Galactosemia (STRICTLY CONTRAINDICATED!)", "Allergy to fungal enzymes", "Type 1 diabetes (caution — ↑sugar absorption)"], "compatible_with": ["Lactase", "Probiotics", "Digestive enzyme complexes"], "incompatible_with": ["No significant drug interactions"], "note": "Take immediately before or at the start of a meal with legumes. In galactosemia — strictly forbidden: the enzyme releases galactose.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}, {"id": 52, "name": "Bromelain", "alt": "Bromelain / pineapple protease", "category": "enzyme", "dose": "200–400 mg/day (500–1000 GDU); anti-inflammatory: 500–2000 mg", "upper_limit": "not established", "time": "On empty stomach (systemic) / with food (digestive)", "time_tags": ["on empty stomach", "with food"], "indications": ["Inflammation and edema (NIH ODS)", "Osteoarthritis (NIH ODS)", "Sinusitis (NIH ODS)", "Protein digestion impairment (NIH ODS)", "Sports injuries and bruising (NIH ODS)"], "contraindications": ["Anticoagulants — warfarin (↑bleeding!)", "Pineapple allergy", "Before surgery (stop 2 weeks prior)", "Pregnancy (high doses)"], "compatible_with": ["Curcumin (↑anti-inflammatory synergy)", "Quercetin", "Proteases", "Boswellia"], "incompatible_with": ["Warfarin (↑bleeding)", "Aspirin", "Tetracyclines (↑antibiotic absorption)", "Amoxicillin"], "note": "On empty stomach — systemic anti-inflammatory effect. With food — digestive only. For systemic action GDU ≥ 1800 is needed.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}, {"id": 53, "name": "Papain", "alt": "Papain / papaya protease", "category": "enzyme", "dose": "100–300 mg/day (10–100 USP units/mg)", "upper_limit": "not established", "time": "On empty stomach (systemic) / with food (digestive)", "time_tags": ["on empty stomach", "with food"], "indications": ["Protein digestion impairment (NIH ODS)", "Anti-inflammatory effect (NIH ODS)", "Wound healing — topical (NIH ODS)", "Sore throat — lozenges (NIH ODS)"], "contraindications": ["Papaya / latex allergy (cross-reaction!)", "Anticoagulants", "Pregnancy (may stimulate uterus)", "Before surgery"], "compatible_with": ["Bromelain", "Proteases", "Curcumin"], "incompatible_with": ["Warfarin (↑anticoagulation)", "Amoxicillin (↑absorption)"], "note": "Cross-allergy with latex — important for latex-allergic individuals. Topical use (ointments) has a separate safety profile.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}, {"id": 54, "name": "Ginkgo biloba", "alt": "Ginkgo biloba / EGb 761 / LI 1370", "category": "supplement", "dose": "120–240 mg/day standardized extract (24% flavonoids, 6% terpenes)", "upper_limit": "not established", "time": "With food (morning or morning + noon)", "time_tags": ["with food", "morning"], "indications": ["Cognitive function and memory (NIH ODS)", "Dementia and Alzheimer's — adjunctive (NIH ODS)", "Peripheral circulation disorders (EFSA)", "Tinnitus (NIH ODS)", "Anxiety (NIH ODS)", "Altitude sickness (NIH ODS)"], "contraindications": ["Anticoagulants / antiplatelets — STRICT CAUTION!", "Epilepsy (lowers seizure threshold)", "Pregnancy", "Before surgery (stop 2 weeks prior)"], "compatible_with": ["Phosphatidylserine", "Bacopa monnieri", "Vitamin E (caution — both ↑bleeding)", "Ginseng"], "incompatible_with": ["Warfarin (↑bleeding — serious interaction!)", "Aspirin / NSAIDs", "Omega-3 (↑antiplatelet effect)", "SSRIs (caution)", "Antiepileptics"], "note": "Standardized extract EGb 761 has the strongest evidence base. Effect develops over 4–8 weeks. Never combine with anticoagulants without medical supervision.", "disclaimer": "This information is based on NIH ODS and EFSA standards and is for informational purposes only. Do not self-medicate! Consult your doctor before use.", "sources": ["NIH ODS", "EFSA"]}];
+const LABELS={"vitamin": "Vitamin", "mineral": "Mineral", "supplement": "Supplement", "fatty_acid": "Fatty acid", "amino_acid": "Amino acid", "enzyme": "Enzyme"};
+const TIMES=["morning", "evening", "with food", "on empty stomach"];
+const SH='Showing', OF='of';
+const ER='Nothing found', ES='Try a different search';
+const LDOSE='💊 DAILY DOSE', LTIME='⏰ WHEN TO TAKE';
+const LIND='✅ INDICATIONS', LCON='🚫 CONTRAINDICATIONS';
+const LCOMP='✅ COMPATIBLE WITH', LINCOMP='❌ INCOMPATIBLE / SPACE APART';
+const LNOTE='📌 NOTE', LUL='Upper limit';
+
+const EM={vitamin:'💊',mineral:'⚡',supplement:'🌿',fatty_acid:'🐟',amino_acid:'🧬',enzyme:'🔬'};
+const BC={vitamin:'bv',mineral:'bm',supplement:'bb2',fatty_acid:'bo',amino_acid:'br',enzyme:'be'};
+
+const PLANNER_KEY='vitamins-planner-v1';
+const TIME_FIELDS=['WakeTime','BreakfastTime','LunchTime','WorkoutTime','DinnerTime','SleepTime'];
+const DEFAULT_TIMES={
+  WakeTime:'06:30',BreakfastTime:'08:00',LunchTime:'13:00',
+  WorkoutTime:'18:00',DinnerTime:'19:00',SleepTime:'23:00'
+};
+let plannerSelected={};
+let lastSchedule=null;
+let installPromptEvent=null;
+
+function isStandalone(){
+  return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+}
+
+function isIOS(){
+  const ua=navigator.userAgent||'';
+  return /iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+}
+
+function shouldShowInstallView(){
+  return new URLSearchParams((window.location&&window.location.search)||'').has('install')&&!isStandalone();
+}
+
+function setInstallSteps(){
+  const ua=navigator.userAgent||'';
+  const ios=isIOS();
+  const android=/Android/.test(ua);
+  const steps=document.getElementById('InstallSteps');
+  const button=document.getElementById('InstallButton');
+  if(ios){
+    button.textContent='Show iPhone steps';
+    button.disabled=false;
+    steps.innerHTML='<div class="install-steps-title">iPhone</div><ol><li>Open this page in Safari.</li><li>Tap Share.</li><li>Tap Add to Home Screen.</li><li>Tap Add.</li></ol>';
+  }else if(android){
+    button.textContent=installPromptEvent?'Install app':'Open Chrome menu';
+    button.disabled=false;
+    steps.innerHTML='<div class="install-steps-title">Android</div><ol><li>Tap Install app.</li><li>If no prompt appears, open the Chrome menu.</li><li>Choose Install app or Add to Home screen.</li></ol>';
+  }else{
+    button.textContent='Open app';
+    button.disabled=false;
+    steps.innerHTML='<div class="install-steps-title">Phone installation</div><ol><li>Open this link on iPhone or Android.</li><li>Use the browser install option.</li><li>The icon will appear on the home screen.</li></ol>';
+  }
+}
+
+function showInstallView(){
+  document.getElementById('InstallView').classList.remove('hidden');
+  document.querySelector('.app-nav').classList.add('hidden');
+  document.getElementById('PlannerView').classList.add('hidden');
+  document.getElementById('LibraryView').classList.add('hidden');
+  setInstallSteps();
+}
+
+function openMainApp(){
+  document.getElementById('InstallView').classList.add('hidden');
+  document.querySelector('.app-nav').classList.remove('hidden');
+  switchView('library');
+  if(!window.location||!history.replaceState)return;
+  const url=new URL(window.location.href);
+  url.searchParams.delete('install');
+  history.replaceState({},'',url.pathname+url.search+url.hash);
+}
+
+async function installApp(){
+  if(isIOS()){
+    document.getElementById('InstallSteps').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  if(installPromptEvent){
+    installPromptEvent.prompt();
+    await installPromptEvent.userChoice.catch(()=>{});
+    installPromptEvent=null;
+    setInstallSteps();
+  }else{
+    const android=/Android/.test(navigator.userAgent||'');
+    if(android)return;
+    openMainApp();
+  }
+}
+
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  installPromptEvent=event;
+  setInstallSteps();
+});
+
+function switchView(view){
+  const planner=view==='planner';
+  document.getElementById('PlannerView').classList.toggle('hidden',!planner);
+  document.getElementById('LibraryView').classList.toggle('hidden',planner);
+  document.getElementById('PlannerTab').classList.toggle('on',planner);
+  document.getElementById('LibraryTab').classList.toggle('on',!planner);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function signOutSubscriber(){
+  if(window.netlifyIdentity){
+    try{await window.netlifyIdentity.logout();}catch(error){}
+  }
+  window.location.replace('/');
+}
+
+function inferredFrequency(d){
+  const dose=d.dose.toLowerCase();
+  if(dose.includes('with each meal'))return 3;
+  if(dose.includes('× 2–3')||dose.includes('x 2–3'))return 2;
+  return 1;
+}
+
+function isDualMode(d){
+  return d.time_tags.includes('on empty stomach')&&d.time_tags.includes('with food');
+}
+
+function loadPlanner(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(PLANNER_KEY)||'{}');
+    plannerSelected=saved.selected||{};
+    TIME_FIELDS.forEach(id=>{
+      if(saved.times&&Object.prototype.hasOwnProperty.call(saved.times,id)){
+        document.getElementById(id).value=saved.times[id];
+      }
+    });
+  }catch(e){plannerSelected={};}
+}
+
+function savePlanner(){
+  const times={};
+  TIME_FIELDS.forEach(id=>times[id]=document.getElementById(id).value);
+  localStorage.setItem(PLANNER_KEY,JSON.stringify({selected:plannerSelected,times}));
+}
+
+function syncTimePicker(id){
+  const picker=document.querySelector('[data-time-for="'+id+'"]');
+  if(!picker)return;
+  const stored=document.getElementById(id).value;
+  const value=stored?stored.split(':'):['',''];
+  picker.querySelector('[data-part="hour"]').value=value[0];
+  picker.querySelector('[data-part="minute"]').value=value[1];
+}
+
+function initTimePickers(){
+  const hours=Array.from({length:24},(_,i)=>String(i).padStart(2,'0'));
+  const minutes=['00','15','30','45'];
+  TIME_FIELDS.forEach(id=>{
+    const picker=document.querySelector('[data-time-for="'+id+'"]');
+    if(!picker)return;
+    const hour=picker.querySelector('[data-part="hour"]');
+    const minute=picker.querySelector('[data-part="minute"]');
+    hour.innerHTML='<option value="">--</option>'+hours.map(v=>'<option value="'+v+'">'+v+'</option>').join('');
+    minute.innerHTML='<option value="">--</option>'+minutes.map(v=>'<option value="'+v+'">'+v+'</option>').join('');
+    syncTimePicker(id);
+    [hour,minute].forEach(select=>select.addEventListener('change',()=>{
+      if(!select.value){
+        hour.value='';
+        minute.value='';
+      }
+      document.getElementById(id).value=hour.value&&minute.value?hour.value+':'+minute.value:'';
+      routineChanged();
+    }));
+  });
+}
+
+function resetRoutine(){
+  TIME_FIELDS.forEach(id=>document.getElementById(id).value=DEFAULT_TIMES[id]);
+  TIME_FIELDS.forEach(syncTimePicker);
+  savePlanner();
+  validateRoutine();
+  if(lastSchedule)buildSchedule(false);
+}
+
+function plannerEntry(id){
+  return DATA.find(d=>d.id===Number(id));
+}
+
+function setPlannerSelected(id,checked){
+  const d=plannerEntry(id);
+  if(checked){
+    plannerSelected[id]=plannerSelected[id]||{count:inferredFrequency(d),mode:isDualMode(d)?'food':'auto'};
+  }else{
+    delete plannerSelected[id];
+  }
+  savePlanner();
+  renderSelector();
+}
+
+function adjustFrequency(id,delta){
+  if(!plannerSelected[id])return;
+  plannerSelected[id].count=Math.max(1,Math.min(3,plannerSelected[id].count+delta));
+  savePlanner();
+  renderSelector();
+}
+
+function setPlannerMode(id,mode){
+  if(!plannerSelected[id])return;
+  plannerSelected[id].mode=mode;
+  savePlanner();
+}
+
+function renderSelector(){
+  const q=document.getElementById('PlannerSearch').value.toLowerCase().trim();
+  const selectedIds=Object.keys(plannerSelected);
+  const rows=DATA.filter(d=>!q||d.name.toLowerCase().includes(q)||d.alt.toLowerCase().includes(q));
+  document.getElementById('SelectedCount').textContent=selectedIds.length+' selected';
+  document.getElementById('SelectorList').innerHTML=rows.map(d=>{
+    const chosen=plannerSelected[d.id];
+    const controls=chosen?'<div class="selector-controls"><div class="stepper">'+
+      '<button type="button" aria-label="Reduce daily intakes" onclick="adjustFrequency('+d.id+',-1)">−</button>'+
+      '<span>'+chosen.count+'×</span>'+
+      '<button type="button" aria-label="Increase daily intakes" onclick="adjustFrequency('+d.id+',1)">+</button></div>'+
+      (isDualMode(d)?'<select class="mode-select" aria-label="Timing mode" onchange="setPlannerMode('+d.id+',this.value)">'+
+        '<option value="food"'+(chosen.mode==='food'?' selected':'')+'>With meal</option>'+
+        '<option value="empty"'+(chosen.mode==='empty'?' selected':'')+'>Empty stomach</option></select>':'')+
+      '</div>':'';
+    return '<div class="selector-row">'+
+      '<input class="selector-check" type="checkbox" aria-label="Select '+esc(d.name)+'" '+(chosen?'checked':'')+
+        ' onchange="setPlannerSelected('+d.id+',this.checked)">'+
+      '<div class="selector-icon si-'+d.category+'">'+EM[d.category]+'</div>'+
+      '<div><div class="selector-name">'+esc(d.name)+'</div><div class="selector-meta">'+esc(d.time)+' · '+esc(d.dose)+'</div></div>'+
+      controls+'</div>';
+  }).join('')||'<div class="schedule-empty">No matching entries.</div>';
+}
+
+function toMinutes(value){
+  if(!value)return NaN;
+  const parts=value.split(':').map(Number);
+  return parts[0]*60+parts[1];
+}
+
+function clock(minutes){
+  if(minutes===null||!Number.isFinite(minutes))return '--:--';
+  const m=(minutes+1440)%1440;
+  return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+}
+
+function plannerTimes(){
+  const values={};
+  TIME_FIELDS.forEach(id=>{
+    const value=toMinutes(document.getElementById(id).value);
+    values[id]=Number.isNaN(value)?null:value;
+  });
+  const dayEndBase=values.DinnerTime??values.LunchTime??values.BreakfastTime??values.WakeTime;
+  if(values.SleepTime!==null&&dayEndBase!==null&&values.SleepTime<=dayEndBase)values.SleepTime+=1440;
+  if(values.WorkoutTime!==null&&values.WakeTime!==null&&values.WorkoutTime<values.WakeTime)values.WorkoutTime+=1440;
+  return values;
+}
+
+function validateRoutine(){
+  const raw={};
+  TIME_FIELDS.forEach(id=>{
+    const value=toMinutes(document.getElementById(id).value);
+    raw[id]=Number.isNaN(value)?null:value;
+  });
+  let message='';
+  const ordered=[raw.WakeTime,raw.BreakfastTime,raw.LunchTime,raw.DinnerTime].filter(v=>v!==null);
+  if(!Object.values(raw).some(v=>v!==null)){
+    message='Set at least one routine time.';
+  }else if(ordered.some((value,index)=>index>0&&value<ordered[index-1])){
+    message='Set times in chronological order; sleep may pass midnight.';
+  }else{
+    const dayEndBase=raw.DinnerTime??raw.LunchTime??raw.BreakfastTime??raw.WakeTime;
+    const sleep=raw.SleepTime!==null&&dayEndBase!==null&&raw.SleepTime<=dayEndBase?raw.SleepTime+1440:raw.SleepTime;
+    const workout=raw.WorkoutTime!==null&&raw.WakeTime!==null&&raw.WorkoutTime<raw.WakeTime?raw.WorkoutTime+1440:raw.WorkoutTime;
+    if(sleep!==null&&raw.WakeTime!==null&&(sleep-raw.WakeTime<6*60||sleep-raw.WakeTime>24*60)){
+      message='Check wake and sleep times.';
+    }else if(workout!==null&&sleep!==null&&workout>sleep){
+      message='Workout must be between wake and sleep.';
+    }
+  }
+  const status=document.getElementById('RoutineStatus');
+  status.textContent=message;
+  status.classList.toggle('show',Boolean(message));
+  return !message;
+}
+
+function routineChanged(){
+  savePlanner();
+  if(!validateRoutine())return;
+  if(lastSchedule)buildSchedule(false);
+}
+
+function createSlots(){
+  const t=plannerTimes();
+  const slots=[];
+  const add=(key,time,label)=>{if(time!==null&&Number.isFinite(time))slots.push({key,time,label});};
+  const morningEmpty=t.BreakfastTime!==null
+    ?Math.max(t.WakeTime??-Infinity,t.BreakfastTime-30)
+    :t.WakeTime;
+  add('wake-empty',morningEmpty,'Empty stomach');
+  add('breakfast-before',t.BreakfastTime===null?null:t.BreakfastTime-15,'Before breakfast');
+  add('breakfast',t.BreakfastTime,'With breakfast');
+  add('lunch-empty',t.LunchTime===null?null:t.LunchTime-30,'Empty stomach');
+  add('lunch-before',t.LunchTime===null?null:t.LunchTime-15,'Before lunch');
+  add('lunch',t.LunchTime,'With lunch');
+  add('workout',t.WorkoutTime,'Post-workout');
+  add('dinner-before',t.DinnerTime===null?null:t.DinnerTime-15,'Before dinner');
+  add('dinner',t.DinnerTime,'With dinner');
+  const eveningEmpty=t.SleepTime===null?null:
+    (t.DinnerTime===null?t.SleepTime-60:Math.max(t.DinnerTime+120,t.SleepTime-60));
+  add('evening-empty',eveningEmpty,'Empty stomach');
+  add('bedtime',t.SleepTime===null?null:t.SleepTime-30,'Before sleep');
+  slots.sort((a,b)=>a.time-b.time);
+  slots.push({key:'unscheduled',time:null,label:'Time needed'});
+  return slots;
+}
+
+function namesFor(d){
+  const names=[d.name.toLowerCase()];
+  const vitamin=d.name.match(/^Vitamin ([A-Z]\d?)/i);
+  if(vitamin)names.push(('vitamin '+vitamin[1]).toLowerCase());
+  const custom={
+    2:['vitamin d','d3'],4:['vitamin k2','k2'],12:['folate','folic acid','b9'],
+    13:['b12','cobalamin'],14:['inositol'],24:['omega-3','omega 3'],25:['omega-6','gla'],
+    26:['coq10','coenzyme q10'],29:['magnesium l-threonate','l-threonate'],
+    33:['alpha-lipoic acid','r-ala'],34:['nac','n-acetylcysteine'],
+    35:['5-htp'],36:['rhodiola'],37:['l-theanine','theanine'],39:['l-glutamine','glutamine'],
+    51:['alpha-galactosidase'],54:['ginkgo']
+  };
+  return names.concat(custom[d.id]||[]).filter(n=>n.length>2);
+}
+
+function textReferences(list,d){
+  const text=(list||[]).join(' ').toLowerCase();
+  return namesFor(d).some(name=>text.includes(name));
+}
+
+function conflicts(a,b){
+  return textReferences(a.incompatible_with,b)||textReferences(b.incompatible_with,a);
+}
+
+function compatible(a,b){
+  return textReferences(a.compatible_with,b)||textReferences(b.compatible_with,a);
+}
+
+function candidateSlots(d,occurrence,count,mode){
+  const tags=d.time_tags;
+  const meal=['breakfast','lunch','dinner'];
+  const before=['breakfast-before','lunch-before','dinner-before'];
+  const empty=['wake-empty','lunch-empty','evening-empty'];
+  const rotate=(list,index)=>list.slice(index).concat(list.slice(0,index));
+  if(d.time.toLowerCase().includes('before sleep'))return ['bedtime'];
+  if(tags.includes('post-workout'))return ['workout'];
+  if(tags.includes('before food'))return rotate(before,Math.min(occurrence,2));
+  if(isDualMode(d)){
+    return mode==='empty'
+      ?rotate(empty,Math.min(occurrence,2))
+      :rotate(meal,Math.min(occurrence,2));
+  }
+  if(tags.includes('on empty stomach')){
+    if(tags.includes('evening'))return ['evening-empty'];
+    if(tags.includes('morning'))return occurrence?rotate(empty,Math.min(occurrence,2)):['wake-empty'];
+    return rotate(empty,Math.min(occurrence,2));
+  }
+  if(tags.includes('with food')){
+    if(tags.includes('morning'))return occurrence?['lunch']:['breakfast'];
+    if(tags.includes('evening'))return ['dinner'];
+    return count>1?rotate(meal,Math.min(occurrence,2)):meal;
+  }
+  if(tags.includes('evening'))return ['bedtime'];
+  if(tags.includes('morning'))return ['wake-empty'];
+  return meal;
+}
+
+function chooseSlot(candidates,d,placed,slotMap){
+  const available=candidates.filter(key=>slotMap[key]);
+  if(!available.length)return 'unscheduled';
+  let best=available[0],bestScore=Infinity;
+  available.forEach(key=>{
+    const existing=placed.filter(item=>item.slot===key);
+    let score=existing.length;
+    existing.forEach(item=>{
+      if(conflicts(d,item.data))score+=100;
+      if(compatible(d,item.data))score-=4;
+    });
+    if(score<bestScore){best=key;bestScore=score;}
+  });
+  return best;
+}
+
+function safetyWarnings(selected,placed){
+  const warnings=[];
+  for(let i=0;i<selected.length;i++){
+    for(let j=i+1;j<selected.length;j++){
+      if(conflicts(selected[i],selected[j])){
+        warnings.push('<strong>'+esc(selected[i].name)+' + '+esc(selected[j].name)+':</strong> table flags an interaction or spacing requirement.');
+      }
+    }
+  }
+  selected.forEach(d=>{
+    const critical=d.contraindications.find(c=>/danger|life-threatening|strict|warfarin|anticoagul|pregnan/i.test(c));
+    if(critical)warnings.push('<strong>'+esc(d.name)+':</strong> '+esc(critical));
+    if(isDualMode(d))warnings.push('<strong>'+esc(d.name)+':</strong> timing changes its purpose; confirm the selected mode.');
+  });
+  if(placed){
+    const missing=[...new Set(placed.filter(item=>item.slot==='unscheduled').map(item=>item.data.name))];
+    missing.forEach(name=>warnings.push('<strong>'+esc(name)+':</strong> set a matching routine time.'));
+  }
+  return warnings;
+}
+
+function buildSchedule(shouldScroll=true){
+  savePlanner();
+  if(!validateRoutine()){
+    document.getElementById('ScheduleArea').innerHTML='<div class="schedule-empty">Correct the routine times before building the schedule.</div>';
+    return;
+  }
+  const selected=Object.keys(plannerSelected).map(plannerEntry).filter(Boolean);
+  if(!selected.length){
+    document.getElementById('ScheduleArea').innerHTML='<div class="schedule-empty">Select at least one substance.</div>';
+    lastSchedule=null;
+    return;
+  }
+  const slots=createSlots();
+  const slotMap=Object.fromEntries(slots.map(s=>[s.key,s]));
+  const placed=[];
+  selected.forEach(d=>{
+    const setting=plannerSelected[d.id];
+    for(let i=0;i<setting.count;i++){
+      const candidates=candidateSlots(d,i,setting.count,setting.mode);
+      placed.push({data:d,slot:chooseSlot(candidates,d,placed,slotMap)});
+    }
+  });
+  lastSchedule={slots,placed,warnings:safetyWarnings(selected,placed)};
+  renderSchedule();
+  if(shouldScroll)document.getElementById('ScheduleArea').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderSchedule(){
+  const grouped={};
+  lastSchedule.placed.forEach(item=>(grouped[item.slot]||(grouped[item.slot]=[])).push(item));
+  const warnings=lastSchedule.warnings.length?'<div class="warning-box"><div class="warning-title">Safety review</div>'+
+    lastSchedule.warnings.map(w=>'<div class="warning-item">'+w+'</div>').join('')+'</div>':'';
+  const timeline=lastSchedule.slots.filter(slot=>grouped[slot.key]).map(slot=>
+    '<div class="timeline-slot"><div class="slot-time">'+clock(slot.time)+'</div><div class="slot-card">'+
+    '<div class="slot-head"><span class="slot-label">'+esc(slot.label)+'</span></div>'+
+    grouped[slot.key].map(item=>'<div class="schedule-item"><div class="schedule-name">'+EM[item.data.category]+' '+esc(item.data.name)+'</div>'+
+      '<div class="schedule-dose">'+esc(item.data.dose)+'</div><div class="schedule-note">'+esc(item.data.time)+'</div></div>').join('')+
+    '</div></div>').join('');
+  document.getElementById('ScheduleArea').innerHTML=
+    '<div class="schedule-toolbar"><div class="section-title">Your schedule</div><button class="copy-btn" onclick="copySchedule()">Copy</button></div>'+
+    warnings+timeline;
+}
+
+async function copySchedule(){
+  if(!lastSchedule)return;
+  const grouped={};
+  lastSchedule.placed.forEach(item=>(grouped[item.slot]||(grouped[item.slot]=[])).push(item));
+  const lines=['DAILY SUPPLEMENT SCHEDULE'];
+  lastSchedule.slots.filter(slot=>grouped[slot.key]).forEach(slot=>{
+    lines.push('',clock(slot.time)+' — '+slot.label);
+    grouped[slot.key].forEach(item=>lines.push('• '+item.data.name+': '+item.data.dose));
+  });
+  lines.push('','Informational only. Confirm medicines, conditions, laboratory results, and doses with a qualified clinician.');
+  try{
+    await navigator.clipboard.writeText(lines.join('\n'));
+    const btn=document.querySelector('.copy-btn');
+    btn.textContent='Copied';
+    setTimeout(()=>btn.textContent='Copy',1400);
+  }catch(e){}
+}
+
+function clearPlanner(){
+  plannerSelected={};
+  lastSchedule=null;
+  savePlanner();
+  renderSelector();
+  document.getElementById('ScheduleArea').innerHTML='<div class="schedule-empty">Select substances and build a schedule.</div>';
+}
+
+function initPlanner(){
+  loadPlanner();
+  initTimePickers();
+  document.getElementById('PlannerSearch').addEventListener('input',renderSelector);
+  document.getElementById('InstallButton').addEventListener('click',installApp);
+  validateRoutine();
+  renderSelector();
+  if(shouldShowInstallView())showInstallView();
+}
+
+let fCat='',fTime=-1,openId=null;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+document.getElementById('F').addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;
+  const fv=c.dataset.f,tv=c.dataset.t;
+  if(fv!==undefined){fCat=fv;document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));c.classList.add('on');}
+  if(tv!==undefined){
+    const idx=parseInt(tv);
+    if(fTime===idx){fTime=-1;c.classList.remove('on');}
+    else{fTime=idx;document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('on'));c.classList.add('on');}
+  }
+  render();
+});
+function mTime(d){
+  if(fTime<0)return true;
+  const kw=TIMES[fTime].toLowerCase();
+  return d.time_tags.some(t=>t.toLowerCase().includes(kw))||d.time.toLowerCase().includes(kw);
+}
+function noUL(s){return !s||s.toLowerCase().startsWith('не установлен')||s.toLowerCase().startsWith('not established');}
+function toggle(id){openId=openId===id?null:id;render();}
+function render(){
+  const q=document.getElementById('Q').value.toLowerCase().trim();
+  const f=DATA.filter(d=>{
+    const mq=!q||d.name.toLowerCase().includes(q)||d.alt.toLowerCase().includes(q)||
+      d.indications.join(' ').toLowerCase().includes(q)||
+      d.contraindications.join(' ').toLowerCase().includes(q)||
+      (d.compatible_with&&d.compatible_with.join(' ').toLowerCase().includes(q))||
+      (d.incompatible_with&&d.incompatible_with.join(' ').toLowerCase().includes(q));
+    return mq&&(!fCat||d.category===fCat)&&mTime(d);
+  });
+  document.getElementById('ST').textContent=SH+' '+f.length+' '+OF+' '+DATA.length;
+  document.getElementById('SC').textContent=f.length;
+  const lst=document.getElementById('L');
+  if(!f.length){lst.innerHTML='<div class="empty"><div class="ei">🔍</div><p><b>'+ER+'</b><br>'+ES+'</p></div>';return;}
+  lst.innerHTML=f.map(d=>{
+    const open=openId===d.id;
+    return '<div class="card'+(open?' open':'')+'">'+
+      '<div class="ch" onclick="toggle('+d.id+')">'+
+        '<div class="ce">'+EM[d.category]+'</div>'+
+        '<div class="ci">'+
+          '<div class="cn">'+esc(d.name)+'</div>'+
+          '<div class="ca">'+esc(d.alt)+'</div>'+
+          '<div class="cm"><span class="badge '+BC[d.category]+'">'+LABELS[d.category]+'</span><span class="tp">'+esc(d.time)+'</span></div>'+
+        '</div>'+
+        '<div class="cv"><span class="chv">⌄</span></div>'+
+      '</div>'+
+      (!open?'<div class="cprev">'+d.indications.slice(0,3).map(i=>'<span class="pt">'+esc(i)+'</span>').join('')+(d.indications.length>3?'<span class="pt">+'+(d.indications.length-3)+'</span>':'')+'</div>':'')+
+      '<div class="det">'+
+        '<div class="ds"><div class="dl">'+LDOSE+'</div><div class="dd">'+esc(d.dose)+'</div>'+(!noUL(d.upper_limit)?'<div class="du">⚠️ '+LUL+': '+esc(d.upper_limit)+'</div>':'')+'</div>'+
+        '<div class="ds"><div class="dl">'+LTIME+'</div><div class="tcs">'+d.time_tags.map(t=>'<span class="tc">'+esc(t)+'</span>').join('')+'</div></div>'+
+        '<div class="ds"><div class="dl">'+LIND+'</div><div class="tags">'+d.indications.map(i=>'<span class="tag tg">'+esc(i)+'</span>').join('')+'</div></div>'+
+        '<div class="ds"><div class="dl">'+LCON+'</div><div class="tags">'+d.contraindications.map(c=>'<span class="tag tr2">'+esc(c)+'</span>').join('')+'</div></div>'+
+        (d.compatible_with&&d.compatible_with.length?'<div class="ds"><div class="dl">'+LCOMP+'</div><div class="tags">'+d.compatible_with.map(c=>'<span class="tag tg">'+esc(c)+'</span>').join('')+'</div></div>':'')+
+        (d.incompatible_with&&d.incompatible_with.length?'<div class="ds"><div class="dl">'+LINCOMP+'</div><div class="tags">'+d.incompatible_with.map(c=>'<span class="tag tr2">'+esc(c)+'</span>').join('')+'</div></div>':'')+
+        '<div class="nb"><div class="nbl">'+LNOTE+'</div><p>'+esc(d.note)+'</p></div>'+
+        '<div class="db"><p>⚕️ '+esc(d.disclaimer)+'</p></div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+initPlanner();
+render();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+</script>
+</body>
+</html>
