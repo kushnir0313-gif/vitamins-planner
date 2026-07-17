@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -71,25 +72,40 @@ input[type=email]:focus{outline:3px solid #93C5FD;outline-offset:1px;border-colo
     const show = (id, on) => $(id).classList.toggle('hidden', !on);
 
     let supabase;
+    let handled = false;
 
     async function init() {
-      // 1) Публичные настройки Supabase с сервера (без правки кода).
       let cfg;
       try { cfg = await fetch('/api/config').then(r => r.json()); } catch (e) { cfg = {}; }
       if (!cfg.url || !cfg.anonKey) { setStatus('Sign-in is not configured yet. Please contact the administrator.', 'error'); return; }
 
-      supabase = createClient(cfg.url, cfg.anonKey, { auth: { detectSessionInUrl: true, persistSession: true } });
+      supabase = createClient(cfg.url, cfg.anonKey, {
+        auth: { detectSessionInUrl: true, persistSession: true, flowType: 'implicit' },
+      });
 
-      // 2) Уже вошли (в т.ч. только что вернулись по ссылке из письма)?
+      const hash = location.hash || '';
+      const cameWithToken = hash.indexOf('access_token=') !== -1;
+
+      supabase.auth.onAuthStateChange((event, session) => {
+        if (session && !handled) { handled = true; afterLogin(session); }
+      });
+
+      if (cameWithToken) setStatus('Signing you in…');
+
       const { data: { session } } = await supabase.auth.getSession();
-      if (session) { await afterLogin(session); return; }
+      if (session && !handled) { handled = true; afterLogin(session); return; }
 
-      // 3) Показать форму входа.
-      show('LoginForm', true);
-      setStatus('Enter your email to get a login link.');
+      setTimeout(() => {
+        if (handled) return;
+        show('LoginForm', true);
+        const expired = hash.indexOf('otp_expired') !== -1 || hash.indexOf('access_denied') !== -1;
+        setStatus(expired ? 'That link expired. Enter your email to get a new one.' : 'Enter your email to get a login link.', expired ? 'error' : '');
+      }, cameWithToken ? 4000 : 800);
     }
 
     async function afterLogin(session) {
+      handled = true;
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
       show('LoginForm', false);
       setStatus('Checking your access…');
       let res, data;
