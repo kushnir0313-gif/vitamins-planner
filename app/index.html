@@ -358,23 +358,24 @@ function shouldShowInstallView(){
 }
 
 function setInstallSteps(){
-  const ua=navigator.userAgent||'';
   const ios=isIOS();
-  const android=/Android/.test(ua);
   const steps=document.getElementById('InstallSteps');
   const button=document.getElementById('InstallButton');
-  if(ios){
-    button.textContent='Show iPhone steps';
+  if(installPromptEvent){
+    // Android / desktop Chrome: real one-tap install is available.
+    button.textContent='Install app';
     button.disabled=false;
-    steps.innerHTML='<div class="install-steps-title">iPhone</div><ol><li>Open this page in Safari.</li><li>Tap Share.</li><li>Tap Add to Home Screen.</li><li>Tap Add.</li></ol>';
-  }else if(android){
-    button.textContent=installPromptEvent?'Install app':'Open Chrome menu';
+    steps.innerHTML='<div class="install-steps-title">Install</div><ol><li>Tap “Install app”.</li><li>Confirm in the prompt.</li><li>The app icon appears on your home screen / desktop.</li></ol>';
+  }else if(ios){
+    // iPhone / iPad: Apple has no one-tap install — must use Share → Add to Home Screen.
+    button.textContent='Add to Home Screen';
     button.disabled=false;
-    steps.innerHTML='<div class="install-steps-title">Android</div><ol><li>Tap Install app.</li><li>If no prompt appears, open the Chrome menu.</li><li>Choose Install app or Add to Home screen.</li></ol>';
+    steps.innerHTML='<div class="install-steps-title">iPhone / iPad (Safari)</div><ol><li>Tap the Share icon at the bottom of Safari.</li><li>Choose “Add to Home Screen”.</li><li>Tap “Add” — the icon appears on your home screen.</li></ol>';
   }else{
-    button.textContent='Open app';
+    // Desktop / other: guide to the browser install control.
+    button.textContent='How to install';
     button.disabled=false;
-    steps.innerHTML='<div class="install-steps-title">Phone installation</div><ol><li>Open this link on iPhone or Android.</li><li>Use the browser install option.</li><li>The icon will appear on the home screen.</li></ol>';
+    steps.innerHTML='<div class="install-steps-title">Install on this computer</div><ol><li>In the address bar, click the install icon (a small screen with a down-arrow).</li><li>Or open the browser menu → “Install Vitamins Daily Planner”.</li><li>The app icon appears on your desktop.</li></ol>';
   }
 }
 
@@ -397,26 +398,28 @@ function openMainApp(){
 }
 
 async function installApp(){
-  if(isIOS()){
-    document.getElementById('InstallSteps').scrollIntoView({behavior:'smooth',block:'center'});
-    return;
-  }
   if(installPromptEvent){
+    // Real install prompt (Android / desktop Chrome).
     installPromptEvent.prompt();
     await installPromptEvent.userChoice.catch(()=>{});
     installPromptEvent=null;
     setInstallSteps();
-  }else{
-    const android=/Android/.test(navigator.userAgent||'');
-    if(android)return;
-    openMainApp();
+    return;
   }
+  // iOS or no prompt yet: just make the step-by-step instructions visible.
+  document.getElementById('InstallSteps').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
 window.addEventListener('beforeinstallprompt',event=>{
   event.preventDefault();
   installPromptEvent=event;
   setInstallSteps();
+});
+
+// After a successful install, open the app straight away.
+window.addEventListener('appinstalled',()=>{
+  installPromptEvent=null;
+  try{ openMainApp(); }catch(error){}
 });
 
 function switchView(view){
